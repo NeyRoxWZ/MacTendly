@@ -1,13 +1,13 @@
 <div align="center">
-  <img src="assets/media/mactendly.png" width="100" height="100" alt="MacTendly app icon">
+  <img src="assets/media/mactendly.png" width="100" alt="MacTendly">
   <h1>MacTendly</h1>
   <p>See what’s using space, find files you no longer need, and check the health of your Mac.</p>
-  <p><a href="https://github.com/NeyRoxWZ/MacTendly/releases/latest"><strong>Download MacTendly 0.8.1</strong></a> · <a href="https://neyroxwz.github.io/MacTendly/">Website</a> · <a href="#installation">Installation</a> · <a href="#build-from-source">Build from source</a></p>
-  <p>Free and open source · macOS 14 or later · 19 languages</p>
-  <img src="assets/media/mactendly.gif" width="1000" alt="MacTendly demo showing Smart Scan, Cleanup, Performance, and Applications">
+  <p><a href="https://github.com/NeyRoxWZ/MacTendly/releases/latest"><strong>Download</strong></a> · <a href="https://neyroxwz.github.io/MacTendly/">Website and demo</a> · <a href="https://github.com/NeyRoxWZ/MacTendly">Source code</a></p>
+  <p>Free and open source · macOS 14+ · GPL-3.0</p>
+  <a href="https://neyroxwz.github.io/MacTendly/"><img src="assets/media/mactendly.gif" width="920" alt="Smart Scan and review in MacTendly"></a>
 </div>
 
-## What you can do
+## What it does
 
 | Feature | What MacTendly shows you |
 | --- | --- |
@@ -68,6 +68,10 @@ The build scripts write the app and disk image to `build/`.
 ## Report a problem
 
 [Open a GitHub issue](https://github.com/NeyRoxWZ/MacTendly/issues/new) with your macOS version, Mac model, and steps to reproduce the problem. Remove personal names and file paths from any screenshots or logs you attach.
+
+## Other projects
+
+[Traverse](https://github.com/NeyRoxWZ/traverse) · [FolderHop](https://github.com/NeyRoxWZ/FolderHop)
 
 ## License
 
