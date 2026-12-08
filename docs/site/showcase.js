@@ -102,7 +102,7 @@ const smartResults = ["cleanup", "protection", "performance", "applications", "m
 const sampleTools = ["Screen Cleaning", "Ad Blocker", "Broken Preferences", "Deleted Accounts", "Password Generator", "AI Junk", "App Permissions", "Trash Bins"];
 const storageWidths = [28, 25, 32, 15];
 const state = {
-  section: "smartScan", compact: false, detail: null, scan: null, confirm: null, smartDone: false,
+  section: "smartScan", compact: false, detail: null, scan: null, confirm: null, smartDone: false, reviewFromSmart: false,
   results: new Map(), changed: new Set(), selected: new Set(),
   smartChoices: new Set(["cleanup"]), activityFilter: "All",
   history: [{ title: "Smart Scan completed", detail: "Sample activity", kind: "Scans" }],
@@ -113,6 +113,12 @@ const navigation = root.querySelector("[data-modules]");
 const frame = root.querySelector(".demo-frame");
 const notice = root.querySelector("[data-status]");
 const dialog = root.querySelector("dialog");
+const action = root.querySelector("[data-demo-action]");
+const actionButton = action.querySelector("button");
+const ring = action.querySelector(".demo-ring");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const scanSteps = ["Finding junk files…", "Checking for threats…", "Measuring performance…", "Checking for app updates…", "Comparing duplicate files…"];
+let outgoingPage;
 
 function art(id) {
   return id === "smartScan" ? "site/mac-art.webp" : "site/demo/" + id + ".webp";
@@ -149,8 +155,18 @@ function hero(id, scanning = false) {
     "</ul>" + (id === "smartScan" ? '<p class="demo-last">Last scan: Today at 9:42</p>' : "") + "</div></div>";
 }
 
-function actionCircle(label, action, options = "") {
-  return button(label, action, options, "demo-circle");
+function setProgress(progress) {
+  ring.style.setProperty("--scan-progress", progress);
+  ring.setAttribute("aria-valuenow", progress);
+}
+
+function setAction(label, command, enabled = true, progress = null) {
+  action.hidden = !label;
+  actionButton.textContent = label;
+  actionButton.dataset.action = command;
+  actionButton.disabled = !enabled;
+  ring.hidden = progress === null;
+  if (progress !== null) setProgress(progress);
 }
 
 function resultHeader(label, back = '<span></span>') {
@@ -158,24 +174,36 @@ function resultHeader(label, back = '<span></span>') {
 }
 
 function smartTiles(scanning = false) {
-  const progress = state.scan?.progress ?? 0;
   const partial = state.results.get("smartScan") === "partial";
+  const rows = [smartResults.slice(0, 3), smartResults.slice(3)];
   return '<div class="demo-results demo-smart-results">' + resultHeader("Smart Scan", scanning ? "<span></span>" :
     button("↶ Start over", "restart", "", "demo-plain")) +
-    '<h3>' + (scanning ? "Checking your Mac…" : partial ? "Scan stopped — partial results" : "Here’s what we found") + '</h3><div class="demo-grid demo-smart-grid">' +
-    smartResults.map((id, index) => {
+    (scanning ? "" : '<h3>' + (partial ? "Scan stopped — partial results" : "Here’s what we found") + "</h3>") +
+    '<div class="demo-grid demo-smart-grid">' +
+    rows.map((row) => '<div class="demo-smart-row">' + row.map((id) => {
       const item = modules[id];
-      const ready = !scanning || progress > 18 + index * 13;
       const selectable = !scanning && (id === "cleanup" || id === "myFiles");
-      return '<article class="demo-tile" style="--tile-accent:#' + item.palette[3] + '"><img src="' + art(id) +
+      const step = scanSteps[smartResults.indexOf(id)];
+      const result = '<strong>' + item.summary[0] + '</strong><div><span>' + item.summary[1] + "</span>" +
+        (scanning ? "" : button("Review", "review", 'data-id="' + id + '" aria-label="Review ' + item.name + '"')) + "</div>";
+      return '<article class="demo-tile" data-result="' + id + '" style="--tile-accent:#' + item.palette[3] + '"><img src="' + art(id) +
         '" alt=""><div class="demo-tile-label">' +
         (selectable ? '<label><input type="checkbox" data-choice="' + id + '"' +
           (state.smartChoices.has(id) ? " checked" : "") + "> " + item.name + "</label>" : item.name) +
-        '</div><div class="demo-tile-detail"><strong>' + (ready ? item.summary[0] : "Scanning…") +
-        '</strong><div><span>' + (ready ? item.summary[1] : "") + '</span>' +
-        (scanning ? "" : button("Review", "review", 'data-id="' + id + '" aria-label="Review ' + item.name + '"')) +
-        "</div></div></article>";
-    }).join("") + "</div></div>";
+        '</div><div class="demo-tile-detail">' + result + "</div>" +
+        (scanning ? '<p class="demo-scan-step">' + step + "</p>" : "") + "</article>";
+    }).join("") + "</div>").join("") + "</div></div>";
+}
+
+function updateSmartTiles(progress) {
+  const featured = Math.min(4, Math.floor(progress / 20));
+  scene.querySelectorAll("[data-result]").forEach((tile, index) => {
+    tile.dataset.scanState = index === featured ? "current" : index < featured ? "done" : "pending";
+  });
+  scene.querySelectorAll(".demo-smart-row").forEach((row) => {
+    const index = [...row.children].findIndex((tile) => tile.dataset.scanState === "current");
+    row.dataset.featured = index < 0 ? "" : String(index + 1);
+  });
 }
 
 function moduleResults(id) {
@@ -186,7 +214,9 @@ function moduleResults(id) {
     '<div class="demo-storage-bar" aria-label="Sample storage categories">' + groups.map(([title], index) =>
       button(title, "detail", 'data-index="' + index + '" style="--segment:' + storageWidths[index] + '%"', "demo-segment")
     ).join("") + "</div>" : "";
-  return '<div class="demo-results">' + resultHeader(module.name, button("↶ Start over", "restart", "", "demo-plain")) +
+  const back = state.reviewFromSmart ? button("‹ Smart Scan", "back-smart", "", "demo-plain") :
+    button("↶ Start over", "restart", "", "demo-plain");
+  return '<div class="demo-results">' + resultHeader(module.name, back) +
     '<h3>' + (partial ? "Scan stopped — partial results" : id === "storageMap" ? "What’s using your storage" : "Here’s what we found") + "</h3>" + banner +
     '<div class="demo-grid">' + groups.map(([title, ...rows], group) => {
       const count = rows.filter((_, index) => !state.changed.has(itemKey(id, group, index))).length;
@@ -240,12 +270,41 @@ function activityView() {
     ).join("") : "<li>No activity for this filter.</li>") + "</ul></div>";
 }
 
-function progressControl(progress) {
-  return '<div class="demo-progress"><progress value="' + progress + '" max="100" aria-label="Scan progress"></progress><span>' +
-    progress + "%</span></div>";
+function present(view, direction = 0, cascade = false) {
+  outgoingPage?.remove();
+  if (direction && !reducedMotion.matches && scene.firstElementChild) {
+    const pose = getComputedStyle(scene);
+    const outgoing = scene.cloneNode(true);
+    outgoing.classList.add("demo-outgoing");
+    outgoing.removeAttribute("data-demo-main");
+    outgoing.inert = true;
+    outgoing.setAttribute("aria-hidden", "true");
+    scene.after(outgoing);
+    outgoingPage = outgoing;
+    outgoing.animate([
+      {transform: pose.transform, opacity: pose.opacity, filter: pose.filter},
+      {transform: "translateY(" + (-24 * direction) + "px)", opacity: 0, filter: "blur(7px)"},
+    ], {duration: 165, easing: "ease-out"}).finished.then(() => outgoing.remove());
+  }
+  scene.getAnimations().forEach((animation) => animation.cancel());
+  scene.innerHTML = view;
+  if (reducedMotion.matches) return;
+  if (direction) {
+    scene.animate([
+      {transform: "translateY(" + (26 * direction) + "px)", opacity: 0, filter: "blur(7px)"},
+      {transform: "translateY(0)", opacity: 1, filter: "blur(0)"},
+    ], {duration: 315, easing: "cubic-bezier(.22,.75,.22,1)"});
+  } else if (cascade) {
+    scene.querySelectorAll(".demo-tile").forEach((tile, index) => {
+      tile.animate([
+        {transform: "translateY(13px) scale(.98)", opacity: 0},
+        {transform: "translateY(0) scale(1)", opacity: 1},
+      ], {duration: 280, delay: index * 38, fill: "backwards", easing: "cubic-bezier(.19,.8,.25,1)"});
+    });
+  }
 }
 
-function render() {
+function render({ direction = 0, cascade = false } = {}) {
   const { section, scan } = state;
   const module = modules[section];
   ["top", "bottom", "accent", "button", "glow"].forEach((name, index) => {
@@ -254,20 +313,27 @@ function render() {
   frame.classList.toggle("demo-compact", state.compact);
   renderNavigation();
   let view;
+  let control = ["", ""];
   if (section === "tools") view = toolsView();
   else if (section === "activity") view = activityView();
   else if (scan?.id === section) {
-    view = (section === "smartScan" ? smartTiles(true) : hero(section, true)) +
-      progressControl(scan.progress) + actionCircle("Stop", "stop");
+    view = section === "smartScan" ? smartTiles(true) : hero(section, true);
+    control = ["Stop", "stop", true, scan.progress];
   } else if (section === "smartScan" && state.smartDone) {
     view = '<div class="demo-results">' + resultHeader("Smart Scan") +
-      '<h3>Done</h3><p class="demo-explainer">Your selected sample changes have been applied.</p></div>' +
-      actionCircle("Done", "restart");
+      '<h3>Done</h3><p class="demo-explainer">Your selected sample changes have been applied.</p></div>';
+    control = ["Done", "restart"];
   } else if (state.detail !== null) view = detailView(section);
-  else if (state.results.has(section)) view = section === "smartScan" ?
-    smartTiles() + actionCircle("Run", "confirm-smart", state.smartChoices.size ? "" : "disabled") : moduleResults(section);
-  else view = hero(section) + actionCircle("Scan", "scan");
-  scene.innerHTML = view;
+  else if (state.results.has(section)) {
+    view = section === "smartScan" ? smartTiles() : moduleResults(section);
+    if (section === "smartScan") control = ["Run", "confirm-smart", !!state.smartChoices.size];
+  } else {
+    view = hero(section);
+    control = ["Scan", "scan"];
+  }
+  present(view, direction, cascade);
+  setAction(...control);
+  if (scan?.id === "smartScan" && section === scan.id) updateSmartTiles(scan.progress);
 }
 
 function finishScan(partial) {
@@ -277,7 +343,7 @@ function finishScan(partial) {
   state.history.unshift({title: modules[scan.id].name + (partial ? " stopped" : " completed"), detail: "Simulated scan · just now", kind: "Scans"});
   state.scan = null;
   notice.textContent = partial ? "Sample scan stopped." : "Sample scan complete.";
-  render();
+  if (state.section === scan.id) render({cascade: true});
 }
 
 function beginScan() {
@@ -285,21 +351,18 @@ function beginScan() {
   notice.textContent = "Analyzing sample data.";
   const scan = {id: state.section, progress: 0};
   state.scan = scan;
-  render();
+  if (scan.id === "smartScan") state.compact = true;
+  render({cascade: scan.id === "smartScan"});
   scan.timer = setInterval(() => {
-    scan.progress = Math.min(100, scan.progress + 5);
+    scan.progress = Math.min(100, scan.progress + 4);
     if (scan.progress === 100) finishScan(false);
     else if (state.section === scan.id) {
-      const bar = scene.querySelector(".demo-progress");
-      bar.querySelector("progress").value = scan.progress;
-      bar.querySelector("span").textContent = scan.progress + "%";
-      if (scan.id === "smartScan" && [20, 35, 45, 60, 75].includes(scan.progress)) {
-        const tiles = document.createElement("template");
-        tiles.innerHTML = smartTiles(true);
-        scene.querySelector(".demo-smart-results").replaceWith(tiles.content.firstElementChild);
+      setProgress(scan.progress);
+      if (scan.id === "smartScan" && scan.progress % 20 === 0) {
+        updateSmartTiles(scan.progress);
       }
     }
-  }, 105);
+  }, 125);
 }
 
 function showConfirmation(kind) {
@@ -317,10 +380,12 @@ root.addEventListener("click", (event) => {
   if (!target || !root.contains(target)) return;
   const {action, id, index} = target.dataset;
   switch (action) {
-    case "section":
-      state.section = id; state.detail = null; state.selected.clear(); render();
+    case "section": {
+      const direction = Math.sign(keys.indexOf(id) - keys.indexOf(state.section));
+      state.section = id; state.detail = null; state.selected.clear(); state.reviewFromSmart = false; render({direction});
       navigation.querySelector('[aria-current="true"]').focus({preventScroll: true});
       break;
+    }
     case "collapse": state.compact = !state.compact; render(); break;
     case "scan": beginScan(); break;
     case "stop": finishScan(true); break;
@@ -333,9 +398,15 @@ root.addEventListener("click", (event) => {
       state.detail = null;
       render();
       break;
-    case "review": state.section = id; state.results.set(id, "complete"); render(); break;
-    case "detail": state.detail = Number(index); state.selected.clear(); render(); break;
-    case "back": state.detail = null; state.selected.clear(); render(); break;
+    case "review":
+      state.section = id;
+      state.reviewFromSmart = true;
+      state.results.set(id, "complete");
+      render({direction: 1});
+      break;
+    case "back-smart": state.section = "smartScan"; state.reviewFromSmart = false; render({direction: -1}); break;
+    case "detail": state.detail = Number(index); state.selected.clear(); render({direction: 1}); break;
+    case "back": state.detail = null; state.selected.clear(); render({direction: -1}); break;
     case "filter": state.activityFilter = id; render(); break;
     case "confirm-items": showConfirmation("items"); break;
     case "confirm-smart": showConfirmation("smart"); break;
@@ -349,7 +420,8 @@ root.addEventListener("change", (event) => {
   if (!id) return;
   if (input.checked) scope.add(id);
   else scope.delete(id);
-  scene.querySelector("[data-action^=confirm]").disabled = !scope.size;
+  const confirmButton = input.dataset.choice ? actionButton : scene.querySelector("[data-action=confirm-items]");
+  confirmButton.disabled = !scope.size;
 });
 
 dialog.addEventListener("close", () => {
