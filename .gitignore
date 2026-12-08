@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+build/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+DerivedData/
+# Secrets de signature : jamais dans Git
+*.p12
+*.cer
+*.key
+sparkle_private_key*

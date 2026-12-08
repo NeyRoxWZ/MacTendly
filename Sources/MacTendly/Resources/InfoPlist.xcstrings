@@ -1,0 +1,124 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "NSPhotoLibraryUsageDescription": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly compare les photos disponibles sur ce Mac pour repérer les images similaires."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly compares photos stored on this Mac to find similar images."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly vergleicht die auf diesem Mac verfügbaren Fotos, um ähnliche Bilder zu finden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly compara las fotos disponibles en este Mac para encontrar imágenes similares."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O MacTendly compara as fotos disponíveis neste Mac para encontrar imagens semelhantes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly confronta le foto disponibili sul Mac per trovare immagini simili."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly vergelijkt de beschikbare foto’s op deze Mac om vergelijkbare afbeeldingen te vinden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly porównuje zdjęcia dostępne na tym Macu, aby znaleźć podobne obrazy."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly сравнивает доступные на этом Mac фотографии, чтобы найти похожие изображения."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly порівнює фотографії, доступні на цьому Mac, щоб знайти схожі зображення."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly, benzer görüntüleri bulmak için bu Mac’teki fotoğrafları karşılaştırır."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقارن MacTendly الصور المتاحة على جهاز Mac هذا للعثور على صور متشابهة."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly मिलती-जुलती तस्वीरें ढूँढने के लिए इस Mac पर उपलब्ध फ़ोटो की तुलना करता है।"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendlyは、このMacで利用できる写真を比較して、似ている画像を探します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly는 이 Mac에서 사용할 수 있는 사진을 비교하여 유사한 이미지를 찾습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly 会比较这台 Mac 上的照片，以查找相似图像。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly 會比較這部 Mac 上的照片，以找出相似影像。"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly membandingkan foto yang tersedia di Mac ini untuk menemukan gambar serupa."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly so sánh ảnh có trên máy Mac này để tìm các hình ảnh tương tự."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 2,
+  "rules": [
+    {
+      "id": "user.caches",
+      "version": 1,
+      "category": "systemJunk",
+      "group": "userCaches",
+      "title": {
+        "fr": "Caches utilisateur",
+        "en": "User cache files"
+      },
+      "explanation": {
+        "fr": "Fichiers temporaires que les applications recréent d'elles-mêmes pour aller plus vite.",
+        "en": "Temporary files that apps recreate on their own to work faster."
+      },
+      "consequence": {
+        "fr": "Aucune donnée perdue. L'app concernée peut être un peu plus lente à sa prochaine ouverture.",
+        "en": "No data is lost. The app may be a little slower the next time it opens."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/Library/Caches/*"
+      ],
+      "keepContainer": true,
+      "exclude": [
+        "com.apple.*",
+        "CloudKit",
+        "Homebrew",
+        "FamilyCircle",
+        "*.lock",
+        "com.openai.chat",
+        "com.anthropic.claudefordesktop",
+        "com.lmstudio.lmstudio",
+        "com.todesktop.230313mzl4w4u92",
+        "Codex",
+        "com.openai.codex",
+        "claude-cli-nodejs",
+        "com.anthropic.claude-code"
+      ],
+      "source": "Pratique macOS : ~/Library/Caches contient des données régénérables ; exclusions inspirées de Mole (GPL-3.0)",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "user.logs",
+      "version": 1,
+      "category": "systemJunk",
+      "group": "userLogs",
+      "title": {
+        "fr": "Journaux utilisateur",
+        "en": "User log files"
+      },
+      "explanation": {
+        "fr": "Historiques techniques écrits par les applications, utiles surtout pour déboguer.",
+        "en": "Technical histories written by apps, mostly useful for debugging."
+      },
+      "consequence": {
+        "fr": "Aucun effet sur le fonctionnement. L'historique de diagnostic des apps est effacé.",
+        "en": "No effect on how apps work. Their diagnostic history is erased."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/Library/Logs/*"
+      ],
+      "keepContainer": true,
+      "exclude": [
+        "DiagnosticReports",
+        "com.apple.*"
+      ],
+      "source": "Pratique macOS ; rapports de plantage traités dans Performances",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "xcode.derivedData",
+      "version": 1,
+      "category": "systemJunk",
+      "group": "xcode",
+      "title": {
+        "fr": "Xcode : données dérivées",
+        "en": "Xcode: derived data"
+      },
+      "explanation": {
+        "fr": "Résultats de compilation et index d'Xcode, recréés à la prochaine compilation.",
+        "en": "Xcode build products and indexes, recreated on the next build."
+      },
+      "consequence": {
+        "fr": "La prochaine compilation de chaque projet sera plus longue.",
+        "en": "The next build of each project will take longer."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/Library/Developer/Xcode/DerivedData/*"
+      ],
+      "keepContainer": false,
+      "exclude": [
+        "ModuleCache.noindex"
+      ],
+      "source": "Documentation Xcode (Locations > Derived Data)",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "xcode.previews",
+      "version": 1,
+      "category": "systemJunk",
+      "group": "xcode",
+      "title": {
+        "fr": "Xcode : aperçus SwiftUI",
+        "en": "Xcode: SwiftUI previews"
+      },
+      "explanation": {
+        "fr": "Simulateurs et caches des aperçus SwiftUI, recréés à la demande.",
+        "en": "Simulators and caches for SwiftUI previews, recreated on demand."
+      },
+      "consequence": {
+        "fr": "Le prochain aperçu SwiftUI mettra plus de temps à s'afficher.",
+        "en": "The next SwiftUI preview will take longer to appear."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/Library/Developer/Xcode/UserData/Previews/*"
+      ],
+      "keepContainer": false,
+      "exclude": [],
+      "source": "Pratique Xcode ; référencé par Mole",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "xcode.deviceSupport",
+      "version": 1,
+      "category": "systemJunk",
+      "group": "xcode",
+      "title": {
+        "fr": "Xcode : prise en charge d'appareils",
+        "en": "Xcode: device support"
+      },
+      "explanation": {
+        "fr": "Symboles copiés depuis vos iPhone et iPad pour déboguer. Recopiés à la prochaine connexion.",
+        "en": "Symbols copied from your iPhone and iPad for debugging. Copied again on next connection."
+      },
+      "consequence": {
+        "fr": "La prochaine connexion d'un appareil à Xcode prendra plusieurs minutes.",
+        "en": "The next time a device connects to Xcode will take several minutes."
+      },
+      "risk": "caution",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": false,
+      "paths": [
+        "~/Library/Developer/Xcode/iOS DeviceSupport/*",
+        "~/Library/Developer/Xcode/watchOS DeviceSupport/*",
+        "~/Library/Developer/Xcode/visionOS DeviceSupport/*"
+      ],
+      "keepContainer": false,
+      "exclude": [],
+      "source": "Documentation Xcode",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "xcode.archives",
+      "version": 1,
+      "category": "systemJunk",
+      "group": "xcode",
+      "title": {
+        "fr": "Xcode : archives",
+        "en": "Xcode: archives"
+      },
+      "explanation": {
+        "fr": "Versions compilées de vos apps, conservées pour les publier ou analyser leurs plantages.",
+        "en": "Built versions of your apps, kept to publish them or analyze their crashes."
+      },
+      "consequence": {
+        "fr": "Irrécupérable une fois la Corbeille vidée : vous ne pourrez plus symboliser les plantages de ces versions.",
+        "en": "Unrecoverable once the Trash is emptied: you can no longer symbolicate crashes of these builds."
+      },
+      "risk": "manual",
+      "regenerable": false,
+      "mode": "trash",
+      "preselect": false,
+      "paths": [
+        "~/Library/Developer/Xcode/Archives/*"
+      ],
+      "keepContainer": false,
+      "exclude": [],
+      "source": "Documentation Xcode (Organizer)",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "ios.backups",
+      "version": 1,
+      "category": "systemJunk",
+      "group": "iosBackups",
+      "title": {
+        "fr": "Sauvegardes d'appareils iOS",
+        "en": "iOS device backups"
+      },
+      "explanation": {
+        "fr": "Copies locales de vos iPhone et iPad faites par le Finder.",
+        "en": "Local copies of your iPhone and iPad made by the Finder."
+      },
+      "consequence": {
+        "fr": "Une sauvegarde supprimée ne peut plus servir à restaurer l'appareil.",
+        "en": "A removed backup can no longer be used to restore the device."
+      },
+      "risk": "manual",
+      "regenerable": false,
+      "mode": "trash",
+      "preselect": false,
+      "paths": [
+        "~/Library/Application Support/MobileSync/Backup/*"
+      ],
+      "keepContainer": false,
+      "exclude": [],
+      "source": "Assistance Apple (sauvegardes dans le Finder)",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "ai.appCaches",
+      "version": 1,
+      "category": "aiJunk",
+      "group": "aiCaches",
+      "title": {
+        "fr": "Caches des apps d'IA",
+        "en": "AI app caches"
+      },
+      "explanation": {
+        "fr": "Fichiers temporaires que les applications recréent d'elles-mêmes pour aller plus vite.",
+        "en": "Temporary files that apps recreate on their own to work faster."
+      },
+      "consequence": {
+        "fr": "Aucune donnée perdue. L'app concernée peut être un peu plus lente à sa prochaine ouverture.",
+        "en": "No data is lost. The app may be a little slower the next time it opens."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/Library/Caches/com.openai.chat",
+        "~/Library/Caches/com.anthropic.claudefordesktop",
+        "~/Library/Caches/com.lmstudio.lmstudio",
+        "~/Library/Caches/com.todesktop.230313mzl4w4u92",
+        "~/Library/Application Support/Cursor/Cache",
+        "~/Library/Application Support/Cursor/CachedData",
+        "~/Library/Application Support/Cursor/Code Cache",
+        "~/Library/Application Support/Cursor/GPUCache",
+        "~/Library/Caches/Codex",
+        "~/Library/Caches/com.openai.codex",
+        "~/Library/Caches/claude-cli-nodejs",
+        "~/Library/Caches/com.anthropic.claude-code"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Caches Electron/Chromium standard ; Mole (Claude, LM Studio)",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "ai.huggingface",
+      "version": 1,
+      "category": "aiJunk",
+      "group": "aiModels",
+      "title": {
+        "fr": "Modèles Hugging Face",
+        "en": "Hugging Face models"
+      },
+      "explanation": {
+        "fr": "Modèles d'IA téléchargés par des outils Python (transformers, diffusers…). Retéléchargeables, mais souvent très lourds.",
+        "en": "AI models downloaded by Python tools (transformers, diffusers…). Can be downloaded again, but often very large."
+      },
+      "consequence": {
+        "fr": "Les projets qui les utilisent devront les retélécharger.",
+        "en": "Projects using them will have to download them again."
+      },
+      "risk": "manual",
+      "regenerable": true,
+      "mode": "trash",
+      "preselect": false,
+      "paths": [
+        "~/.cache/huggingface/hub/*"
+      ],
+      "keepContainer": false,
+      "exclude": [
+        ".locks",
+        "version.txt"
+      ],
+      "source": "Documentation Hugging Face (cache)",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "ai.ollama",
+      "version": 1,
+      "category": "aiJunk",
+      "group": "aiModels",
+      "title": {
+        "fr": "Modèles Ollama",
+        "en": "Ollama models"
+      },
+      "explanation": {
+        "fr": "Tous les modèles locaux d'Ollama, retirés ensemble pour ne pas désynchroniser leurs fichiers.",
+        "en": "All local Ollama models, removed together so their files stay consistent."
+      },
+      "consequence": {
+        "fr": "Ollama devra retélécharger chaque modèle utilisé. Pour n'en retirer qu'un : ollama rm <modèle>.",
+        "en": "Ollama will have to download every model again. To remove only one: ollama rm <model>."
+      },
+      "risk": "manual",
+      "regenerable": true,
+      "mode": "trash",
+      "preselect": false,
+      "paths": [
+        "~/.ollama/models"
+      ],
+      "keepContainer": false,
+      "exclude": [],
+      "source": "Documentation Ollama",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "ai.lmstudio",
+      "version": 1,
+      "category": "aiJunk",
+      "group": "aiModels",
+      "title": {
+        "fr": "Modèles LM Studio",
+        "en": "LM Studio models"
+      },
+      "explanation": {
+        "fr": "Modèles téléchargés par LM Studio.",
+        "en": "Models downloaded by LM Studio."
+      },
+      "consequence": {
+        "fr": "LM Studio devra les retélécharger.",
+        "en": "LM Studio will have to download them again."
+      },
+      "risk": "manual",
+      "regenerable": true,
+      "mode": "trash",
+      "preselect": false,
+      "paths": [
+        "~/.lmstudio/models/*/*",
+        "~/.cache/lm-studio/models/*/*"
+      ],
+      "keepContainer": false,
+      "exclude": [],
+      "source": "Documentation LM Studio",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.npm",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "npm : cache des paquets",
+        "en": "npm: package cache"
+      },
+      "explanation": {
+        "fr": "Copies des paquets déjà téléchargés par npm, retéléchargées au besoin.",
+        "en": "Copies of packages npm already downloaded, fetched again when needed."
+      },
+      "consequence": {
+        "fr": "Les prochaines installations seront plus lentes et utiliseront le réseau.",
+        "en": "Next installs will be slower and use the network."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/.npm/_cacache",
+        "~/.npm/_logs"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation npm (npm cache) ; Mole clean_dev_npm",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.bun",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "Bun : cache",
+        "en": "Bun: cache"
+      },
+      "explanation": {
+        "fr": "Fichiers temporaires que les applications recréent d'elles-mêmes pour aller plus vite.",
+        "en": "Temporary files that apps recreate on their own to work faster."
+      },
+      "consequence": {
+        "fr": "Aucune donnée perdue. L'app concernée peut être un peu plus lente à sa prochaine ouverture.",
+        "en": "No data is lost. The app may be a little slower the next time it opens."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/.bun/install/cache"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation Bun ; Mole clean_bun_cache",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.yarnBerry",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "Yarn : cache",
+        "en": "Yarn: cache"
+      },
+      "explanation": {
+        "fr": "Fichiers temporaires que les applications recréent d'elles-mêmes pour aller plus vite.",
+        "en": "Temporary files that apps recreate on their own to work faster."
+      },
+      "consequence": {
+        "fr": "Aucune donnée perdue. L'app concernée peut être un peu plus lente à sa prochaine ouverture.",
+        "en": "No data is lost. The app may be a little slower the next time it opens."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/.yarn/berry/cache"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation Yarn",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.uv",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "uv (Python) : cache",
+        "en": "uv (Python): cache"
+      },
+      "explanation": {
+        "fr": "Fichiers temporaires que les applications recréent d'elles-mêmes pour aller plus vite.",
+        "en": "Temporary files that apps recreate on their own to work faster."
+      },
+      "consequence": {
+        "fr": "Aucune donnée perdue. L'app concernée peut être un peu plus lente à sa prochaine ouverture.",
+        "en": "No data is lost. The app may be a little slower the next time it opens."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/.cache/uv"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation uv ; Mole clean_uv_cache",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.cargo",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "Cargo (Rust) : paquets téléchargés",
+        "en": "Cargo (Rust): downloaded crates"
+      },
+      "explanation": {
+        "fr": "Archives des crates déjà téléchargées.",
+        "en": "Archives of crates already downloaded."
+      },
+      "consequence": {
+        "fr": "La prochaine compilation retéléchargera les crates nécessaires.",
+        "en": "The next build will download the needed crates again."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/.cargo/registry/cache"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation Cargo (cache) ; Mole clean_dev_rust",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.homebrew",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "Homebrew : téléchargements",
+        "en": "Homebrew: downloads"
+      },
+      "explanation": {
+        "fr": "Archives d'installation déjà utilisées par Homebrew (équivaut à brew cleanup).",
+        "en": "Install archives Homebrew already used (same as brew cleanup)."
+      },
+      "consequence": {
+        "fr": "Une réinstallation retéléchargera l'archive.",
+        "en": "A reinstall will download the archive again."
+      },
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": true,
+      "paths": [
+        "~/Library/Caches/Homebrew"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation Homebrew (brew cleanup) ; Mole brew.sh",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.gradle",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "Gradle : caches",
+        "en": "Gradle: caches"
+      },
+      "explanation": {
+        "fr": "Dépendances et résultats de compilation Gradle.",
+        "en": "Gradle dependencies and build outputs."
+      },
+      "consequence": {
+        "fr": "Fermez Android Studio avant. La prochaine compilation retéléchargera tout.",
+        "en": "Quit Android Studio first. The next build will download everything again."
+      },
+      "risk": "caution",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": false,
+      "paths": [
+        "~/.gradle/caches"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation Gradle",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "dev.maven",
+      "version": 1,
+      "category": "devJunk",
+      "group": "packageManagers",
+      "title": {
+        "fr": "Maven : dépôt local",
+        "en": "Maven: local repository"
+      },
+      "explanation": {
+        "fr": "Dépendances Java téléchargées par Maven.",
+        "en": "Java dependencies downloaded by Maven."
+      },
+      "consequence": {
+        "fr": "Les projets Maven retéléchargeront leurs dépendances.",
+        "en": "Maven projects will download their dependencies again."
+      },
+      "risk": "caution",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": false,
+      "paths": [
+        "~/.m2/repository"
+      ],
+      "keepContainer": true,
+      "exclude": [],
+      "source": "Documentation Maven",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "mail.downloads",
+      "version": 1,
+      "category": "mailAttachments",
+      "group": "mailDownloads",
+      "title": {
+        "fr": "Pièces jointes ouvertes depuis Mail",
+        "en": "Attachments opened from Mail"
+      },
+      "explanation": {
+        "fr": "Copies faites quand vous ouvrez une pièce jointe dans Mail. Le message garde l'original.",
+        "en": "Copies made when you open an attachment in Mail. The message keeps the original."
+      },
+      "consequence": {
+        "fr": "Les modifications faites directement dans une pièce jointe ouverte seraient perdues.",
+        "en": "Changes made directly in an opened attachment would be lost."
+      },
+      "risk": "caution",
+      "regenerable": false,
+      "mode": "trash",
+      "preselect": false,
+      "paths": [
+        "~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads/*"
+      ],
+      "keepContainer": false,
+      "exclude": [],
+      "source": "Comportement documenté d'Apple Mail",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "trash.user",
+      "version": 1,
+      "category": "trashBins",
+      "group": "trash",
+      "title": {
+        "fr": "Corbeille",
+        "en": "Trash"
+      },
+      "explanation": {
+        "fr": "Éléments que vous avez déjà mis à la Corbeille.",
+        "en": "Items you already moved to the Trash."
+      },
+      "consequence": {
+        "fr": "Suppression définitive : impossible de les récupérer ensuite.",
+        "en": "Permanent deletion: they cannot be recovered afterwards."
+      },
+      "risk": "caution",
+      "regenerable": false,
+      "mode": "delete",
+      "preselect": false,
+      "paths": [
+        "~/.Trash/*"
+      ],
+      "keepContainer": false,
+      "exclude": [
+        ".DS_Store"
+      ],
+      "source": "Comportement macOS",
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "trash.volumes",
+      "version": 1,
+      "category": "trashBins",
+      "group": "trash",
+      "title": {
+        "fr": "Corbeilles des disques externes",
+        "en": "External drive trash bins"
+      },
+      "explanation": {
+        "fr": "Éléments mis à la Corbeille depuis un disque externe.",
+        "en": "Items moved to the Trash from an external drive."
+      },
+      "consequence": {
+        "fr": "Suppression définitive : impossible de les récupérer ensuite.",
+        "en": "Permanent deletion: they cannot be recovered afterwards."
+      },
+      "risk": "caution",
+      "regenerable": false,
+      "mode": "delete",
+      "preselect": false,
+      "paths": [
+        "/Volumes/*/.Trashes/{uid}/*"
+      ],
+      "keepContainer": false,
+      "exclude": [
+        ".DS_Store"
+      ],
+      "source": "Comportement macOS",
+      "verified": "2026-12-06"
+    },
+    {
+      "version": 1,
+      "category": "systemJunk",
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": false,
+      "keepContainer": true,
+      "verified": "2026-12-06",
+      "id": "system.caches",
+      "group": "systemCaches",
+      "title": {
+        "fr": "Caches système",
+        "en": "System cache files"
+      },
+      "explanation": {
+        "fr": "Fichiers temporaires communs à tous les utilisateurs, recréés par les apps.",
+        "en": "Temporary files shared by all users, recreated by apps."
+      },
+      "consequence": {
+        "fr": "Aucune donnée perdue. Le mot de passe administrateur est demandé.",
+        "en": "No data is lost. The administrator password is required."
+      },
+      "paths": [
+        "/Library/Caches/*"
+      ],
+      "exclude": [
+        "com.apple.*",
+        "ColorSync",
+        "Desktop Pictures"
+      ],
+      "source": "Pratique macOS : /Library/Caches ; caches d'Apple exclus"
+    },
+    {
+      "version": 1,
+      "category": "systemJunk",
+      "risk": "safe",
+      "regenerable": true,
+      "mode": "delete",
+      "preselect": false,
+      "keepContainer": true,
+      "verified": "2026-12-06",
+      "id": "system.logs",
+      "group": "systemLogs",
+      "title": {
+        "fr": "Journaux système",
+        "en": "System log files"
+      },
+      "explanation": {
+        "fr": "Journaux techniques des services, et anciens journaux déjà archivés par macOS.",
+        "en": "Technical logs of services, and old logs macOS already archived."
+      },
+      "consequence": {
+        "fr": "L'historique de diagnostic est effacé. Le mot de passe administrateur est demandé.",
+        "en": "Diagnostic history is erased. The administrator password is required."
+      },
+      "paths": [
+        "/Library/Logs/*",
+        "/private/var/log/*.gz",
+        "/private/var/log/*.bz2"
+      ],
+      "exclude": [
+        "DiagnosticReports",
+        "WindowServer",
+        "com.apple.*"
+      ],
+      "source": "Pratique macOS : archives de newsyslog ; journaux en cours de /var/log jamais touchés"
+    }
+  ]
+}

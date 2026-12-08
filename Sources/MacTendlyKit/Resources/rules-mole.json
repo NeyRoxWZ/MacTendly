@@ -1,0 +1,5939 @@
+{
+ "schemaVersion": 2,
+ "rules": [
+  {
+   "id": "mole.address-book-photo-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Address Book photo",
+    "en": "Address Book photo cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/AddressBook/Sources/*/Photos.cache"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1420 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.android-build-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Android build",
+    "en": "Android build cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.android/build-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3744 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.android-sdk-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Android SDK",
+    "en": "Android SDK cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.android/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3745 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.app-store-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — App Store",
+    "en": "App Store cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.AppStore/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1434 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-configurator-temp-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Apple Configurator",
+    "en": "Apple Configurator temp files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.configurator.xpc.InternetService/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1435 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-id-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple ID",
+    "en": "Apple ID cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.akd"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1405 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-intelligence-extension-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple Intelligence extension",
+    "en": "Apple Intelligence extension cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.NeptuneOneExtension/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1449 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-iwork-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple iWork",
+    "en": "Apple iWork cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.iWork.*"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2683 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-mail-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple Mail",
+    "en": "Apple Mail cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.mail"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2686 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-media-services-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Apple Media Services",
+    "en": "Apple Media Services cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.AppleMediaServices"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1451 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-media-services-temp-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Apple Media Services",
+    "en": "Apple Media Services temp files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.AppleMediaServicesUI.UtilityExtension/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1450 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-music-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple Music",
+    "en": "Apple Music cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.Music"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2095 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-podcasts-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple Podcasts",
+    "en": "Apple Podcasts cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.podcasts"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2096 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-python-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple Python",
+    "en": "Apple Python cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.python"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1454 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-silicon-media-service-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Apple Silicon media service",
+    "en": "Apple Silicon media service cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.amp.mediasevicesd"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:4503 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.apple-tv-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Apple TV",
+    "en": "Apple TV cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.TV"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2102 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-code-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de code — Arc",
+    "en": "Arc code cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/*/Code Cache",
+    "~/Library/Application Support/Arc/User Data/*/Code Cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2381 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-component-crx-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Arc component CRX",
+    "en": "Arc component CRX cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/User Data/component_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2398 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-crash-reports",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Rapports de plantage — Arc",
+    "en": "Arc crash reports"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/Crashpad/completed",
+    "~/Library/Application Support/Arc/User Data/Crashpad/completed"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2389 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Arc Dawn",
+    "en": "Arc Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/*/DawnCache",
+    "~/Library/Application Support/Arc/GraphiteDawnCache",
+    "~/Library/Application Support/Arc/User Data/*/DawnCache",
+    "~/Library/Application Support/Arc/User Data/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2383 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-extensions-crx-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Arc extensions CRX",
+    "en": "Arc extensions CRX cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/User Data/extensions_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2399 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — Arc",
+    "en": "Arc GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/*/GPUCache",
+    "~/Library/Application Support/Arc/User Data/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2382 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-gr-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Arc GR",
+    "en": "Arc GR shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/*/GrShaderCache",
+    "~/Library/Application Support/Arc/GrShaderCache",
+    "~/Library/Application Support/Arc/User Data/*/GrShaderCache",
+    "~/Library/Application Support/Arc/User Data/GrShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2384 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-graphite-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Arc Graphite Dawn",
+    "en": "Arc Graphite Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/*/GraphiteDawnCache",
+    "~/Library/Application Support/Arc/User Data/*/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2385 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.arc-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Arc",
+    "en": "Arc shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Arc/ShaderCache",
+    "~/Library/Application Support/Arc/User Data/ShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2386 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.azure-cli-logs",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Journaux — Azure CLI",
+    "en": "Azure CLI logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.azure/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2129 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.battle-net-app-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache d'application — Battle.net",
+    "en": "Battle.net app cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Battle.net/Cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2230 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.bazel-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Bazel",
+    "en": "Bazel cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/bazel"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5363 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-app-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache d'application — Brave",
+    "en": "Brave app cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/*/Application Cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2460 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-code-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de code — Brave",
+    "en": "Brave code cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/*/Code Cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2461 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-component-crx-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Brave component CRX",
+    "en": "Brave component CRX cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/component_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2466 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-crash-reports",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Rapports de plantage — Brave",
+    "en": "Brave crash reports"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad/completed"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2470 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Brave Dawn",
+    "en": "Brave Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/*/DawnCache",
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2463 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — Brave",
+    "en": "Brave GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2462 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-gr-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Brave GR",
+    "en": "Brave GR shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/*/GrShaderCache",
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/GrShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2464 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-graphite-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Brave Graphite Dawn",
+    "en": "Brave Graphite Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/*/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2465 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.brave-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Brave",
+    "en": "Brave shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BraveSoftware/Brave-Browser/ShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2467 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-component-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — BrowserOS component",
+    "en": "BrowserOS component cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/component_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2569 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-crash-reports",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Rapports de plantage — BrowserOS",
+    "en": "BrowserOS crash reports"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/Crashpad/completed"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2570 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — BrowserOS Dawn",
+    "en": "BrowserOS Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2567 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-dawn-graphite-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — BrowserOS Dawn Graphite",
+    "en": "BrowserOS Dawn Graphite cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/*/DawnGraphiteCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2563 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-dawn-webgpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — BrowserOS Dawn Web",
+    "en": "BrowserOS Dawn WebGPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/*/DawnWebGPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2564 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — BrowserOS",
+    "en": "BrowserOS GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2562 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-gpu-persistent-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — BrowserOS GPU persistent",
+    "en": "BrowserOS GPU persistent cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/GPUPersistentCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2568 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-gr-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — BrowserOS GR",
+    "en": "BrowserOS GR shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/GrShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2566 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.browseros-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — BrowserOS",
+    "en": "BrowserOS shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/BrowserOS/ShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2565 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.cacher-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Cacher",
+    "en": "Cacher logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cacher/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2285 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.circleci-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — CircleCI",
+    "en": "CircleCI cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.circleci/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5380 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.claude-logs",
+   "version": 1,
+   "category": "aiJunk",
+   "group": "aiCaches",
+   "title": {
+    "fr": "Journaux — Claude",
+    "en": "Claude logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Logs/Claude"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:1224 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.container-storage-temp",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Container storage temp",
+    "en": "Container storage temp"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.local/share/containers/storage/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2127 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.coredevice-service-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — CoreDevice service",
+    "en": "CoreDevice service cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.CoreDevice.CoreDeviceService/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1448 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.cpan-build-artifacts",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "CPAN build artifacts",
+    "en": "CPAN build artifacts"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cpan/build"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1869 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.curl-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — curl",
+    "en": "curl cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/curl"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7415 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dia-component-crx-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Dia component CRX",
+    "en": "Dia component CRX cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Dia/User Data/component_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2433 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dia-dawn-graphite-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Dia Dawn Graphite",
+    "en": "Dia Dawn Graphite cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Dia/User Data/*/DawnGraphiteCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2435 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dia-dawn-webgpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — Dia Dawn Web",
+    "en": "Dia Dawn WebGPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Dia/User Data/*/DawnWebGPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2436 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dia-extensions-crx-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Dia extensions CRX",
+    "en": "Dia extensions CRX cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Dia/User Data/extensions_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2434 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dia-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — Dia",
+    "en": "Dia GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Dia/User Data/GPUPersistentCache",
+    "~/Library/Application Support/Dia/User Data/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2432 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dia-graphite-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Dia Graphite Dawn",
+    "en": "Dia Graphite Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Dia/User Data/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2431 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dingtalk-holmes-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — DingTalk holmes",
+    "en": "DingTalk holmes logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/iDingTalk/holmeslogs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:1217 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.dingtalk-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — DingTalk",
+    "en": "DingTalk logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/iDingTalk/log"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:1216 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.docker-buildx-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Docker BuildX",
+    "en": "Docker BuildX cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.docker/buildx/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2108 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.duet-expert-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Duet Expert",
+    "en": "Duet Expert cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.duetexpertd"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1452 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.electron-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Electron",
+    "en": "Electron cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/electron"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2176 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.eslint-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — ESLint",
+    "en": "ESLint cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/eslint"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2184 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.expo-android-apk-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Expo Android APK",
+    "en": "Expo Android APK cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.expo/android-apk-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3755 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.expo-go-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Expo Go",
+    "en": "Expo Go cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.expo/expo-go"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3754 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.expo-ios-simulator-app-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache d'application — Expo iOS simulator",
+    "en": "Expo iOS simulator app cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.expo/ios-simulator-app-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3756 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.expo-native-modules-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Expo native modules",
+    "en": "Expo native modules cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.expo/native-modules-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3757 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.expo-schema-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Expo schema",
+    "en": "Expo schema cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.expo/schema-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3758 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.expo-template-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Expo template",
+    "en": "Expo template cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.expo/template-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3759 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.expo-versions-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Expo versions",
+    "en": "Expo versions cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.expo/versions-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3760 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.final-cut-pro-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Final Cut Pro",
+    "en": "Final Cut Pro cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.FinalCut"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:1378 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.folo-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Folo",
+    "en": "Folo cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/is.follow/Data/Library/Application Support/Folo/Cache/Cache_Data"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2088 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.gem-package-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — gem package",
+    "en": "gem package cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.gem/ruby/*/cache/*.gem"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1862 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.gem-spec-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — gem spec",
+    "en": "gem spec cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.gem/specs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1861 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.geod-temp-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Geod",
+    "en": "Geod temp files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.geod/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1437 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.github-actions-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — GitHub Actions",
+    "en": "GitHub Actions cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.github/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5379 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.gitlab-runner-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — GitLab Runner",
+    "en": "GitLab Runner cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/gitlab-runner"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5378 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.google-cloud-logs",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Journaux — Google Cloud",
+    "en": "Google Cloud logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.config/gcloud/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2128 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.googleupdater-crx-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — GoogleUpdater CRX",
+    "en": "GoogleUpdater CRX cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Google/GoogleUpdater/crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2363 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.googleupdater-old-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Anciens fichiers — GoogleUpdater",
+    "en": "GoogleUpdater old files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Google/GoogleUpdater/*.old"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2364 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.grafana-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Grafana",
+    "en": "Grafana cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.grafana/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5374 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.helium-app-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache d'application — Helium",
+    "en": "Helium app cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/net.imput.helium/*/Application Cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2487 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.helium-component-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Helium component",
+    "en": "Helium component cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/net.imput.helium/component_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2482 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.helium-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Helium Dawn",
+    "en": "Helium Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/net.imput.helium/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2485 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.helium-extensions-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Helium extensions",
+    "en": "Helium extensions cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/net.imput.helium/extensions_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2483 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.helium-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — Helium",
+    "en": "Helium GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/net.imput.helium/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2481 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.helium-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Helium",
+    "en": "Helium shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/net.imput.helium/GrShaderCache",
+    "~/Library/Application Support/net.imput.helium/ShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2484 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.hex-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Hex",
+    "en": "Hex cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.hex/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7423 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.icon-services-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Icon services",
+    "en": "Icon services cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.iconservices*"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1410 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.identity-caches",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Identity caches",
+    "en": "Identity caches"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/IdentityCaches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1414 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.jenkins-workspace-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Jenkins workspace",
+    "en": "Jenkins workspace cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.jenkins/workspace/*/target"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5377 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.jetbrains-ide-logs",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Journaux — JetBrains IDE",
+    "en": "JetBrains IDE logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Logs/JetBrains"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3997 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.kaku-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Kaku",
+    "en": "Kaku cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/kaku"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2086 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.kite-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Kite",
+    "en": "Kite logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.kite/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2286 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.kubernetes-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Kubernetes",
+    "en": "Kubernetes cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.kube/cache/discovery",
+    "~/.kube/cache/http"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2126 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.less-history",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "less history",
+    "en": "less history"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.lesshst"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2283 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.lunar-client-game-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Lunar Client game",
+    "en": "Lunar Client game cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.lunarclient/game-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2242 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.lunar-client-launcher-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Lunar Client launcher",
+    "en": "Lunar Client launcher cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.lunarclient/launcher-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2243 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.lunar-client-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Lunar Client",
+    "en": "Lunar Client logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.lunarclient/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2244 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.lunar-client-offline-file-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Lunar Client offline file",
+    "en": "Lunar Client offline file logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.lunarclient/offline/files/*/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2246 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.lunar-client-offline-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Lunar Client offline",
+    "en": "Lunar Client offline logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.lunarclient/offline/*/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2245 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.macos-help-system-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — macOS Help system",
+    "en": "macOS Help system cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.helpd"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1444 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.media-analysis-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Media analysis",
+    "en": "Media analysis cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1432 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.media-analysis-temp-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Media analysis",
+    "en": "Media analysis temp files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.mediaanalysisd/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1433 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.memoji-picker-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Memoji picker",
+    "en": "Memoji picker cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.AvatarUI.AvatarPickerMemojiPicker/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1446 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.microsoft-excel-container-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache du conteneur — Microsoft Excel",
+    "en": "Microsoft Excel container cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.microsoft.Excel/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2678 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.microsoft-excel-container-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux du conteneur — Microsoft Excel",
+    "en": "Microsoft Excel container logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.microsoft.Excel/Data/Library/Logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2680 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.microsoft-excel-temp-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Microsoft Excel",
+    "en": "Microsoft Excel temp files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.microsoft.Excel/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2679 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.microsoft-word-container-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache du conteneur — Microsoft Word",
+    "en": "Microsoft Word container cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.microsoft.Word/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2671 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.microsoft-word-container-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux du conteneur — Microsoft Word",
+    "en": "Microsoft Word container logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.microsoft.Word/Data/Library/Logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2673 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.microsoft-word-temp-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Microsoft Word",
+    "en": "Microsoft Word temp files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.microsoft.Word/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2672 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.mindnode-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — MindNode",
+    "en": "MindNode cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.ideasoncanvas.mindnode/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2085 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.minecraft-crash-reports",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Rapports de plantage — Minecraft",
+    "en": "Minecraft crash reports"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/minecraft/crash-reports"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2237 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.minecraft-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Minecraft",
+    "en": "Minecraft logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/minecraft/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2236 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.minecraft-web-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Minecraft web",
+    "en": "Minecraft web cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/minecraft/webcache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2238 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.minecraft-web-cache-2",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Minecraft web cache 2",
+    "en": "Minecraft web cache 2"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/minecraft/webcache2"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2239 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.music-album-art-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Music album art",
+    "en": "Music album art cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.AMPArtworkAgent/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1447 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.mypy-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — MyPy",
+    "en": "MyPy cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/mypy"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1141 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.netnewswire-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — NetNewsWire",
+    "en": "NetNewsWire cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.ranchero.NetNewsWire-Evergreen/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2084 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.node-gyp-build-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — node-gyp build",
+    "en": "node-gyp build cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.node-gyp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2178 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.node-gyp-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — node-gyp",
+    "en": "node-gyp cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/node-gyp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2177 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.opam-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Opam",
+    "en": "Opam cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.opam/download-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7431 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.opencode-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache de code — Open",
+    "en": "OpenCode cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/opencode"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7344 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.parcel-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Parcel",
+    "en": "Parcel cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.parcel-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2183 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.parsecd-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Parsecd",
+    "en": "Parsecd cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.parsecd"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1453 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.pcsx2-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — PCSX2",
+    "en": "PCSX2 logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Logs/PCSX2"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2251 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.pcsx2-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache de shaders — PCSX2",
+    "en": "PCSX2 shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/PCSX2/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2250 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.photo-analysis-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Photo analysis",
+    "en": "Photo analysis cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.photoanalysisd"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1404 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.php-composer-cache-legacy",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "PHP Composer cache (legacy)",
+    "en": "PHP Composer cache (legacy)"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.composer/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5353 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.podcasts-artwork-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Podcasts artwork",
+    "en": "Podcasts artwork cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.podcasts/Data/tmp/*.heic"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2099 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.podcasts-download-temp",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Podcasts download temp",
+    "en": "Podcasts download temp"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.podcasts/Data/tmp/*CFNetworkDownload*.tmp"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2101 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.podcasts-image-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Podcasts image",
+    "en": "Podcasts image cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.podcasts/Data/tmp/*.img"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2100 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.podcasts-streamed-media",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Podcasts streamed media",
+    "en": "Podcasts streamed media"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.podcasts/Data/tmp/StreamedMedia"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2098 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.poetry-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Poetry",
+    "en": "Poetry cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/poetry"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1125 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.pre-commit-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — pre-commit",
+    "en": "pre-commit cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/pre-commit"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7411 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.prettier-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Prettier",
+    "en": "Prettier cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/prettier"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2185 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.prisma-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Prisma",
+    "en": "Prisma cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/prisma"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7342 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.pyenv-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — pyenv",
+    "en": "pyenv cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.pyenv/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1124 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.pytest-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Pytest",
+    "en": "Pytest cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.pytest_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1142 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-browser-code-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de code — QQ Browser",
+    "en": "QQ Browser code cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/QQBrowser3/*/Code Cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2546 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-browser-component-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — QQ Browser component",
+    "en": "QQ Browser component cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/QQBrowser3/component_crx_cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2551 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-browser-crash-reports",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Rapports de plantage — QQ Browser",
+    "en": "QQ Browser crash reports"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/QQBrowser3/Crashpad/completed"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2552 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-browser-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — QQ Browser Dawn",
+    "en": "QQ Browser Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/QQBrowser3/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2550 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-browser-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — QQ Browser",
+    "en": "QQ Browser GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/QQBrowser3/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2547 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-browser-gr-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — QQ Browser GR",
+    "en": "QQ Browser GR shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/QQBrowser3/GrShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2549 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-browser-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — QQ Browser",
+    "en": "QQ Browser shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/QQBrowser3/ShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2548 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.qq-music-container-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache du conteneur — QQ Music",
+    "en": "QQ Music container cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.tencent.QQMusicMac/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2115 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.quark-video-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Quark video",
+    "en": "Quark video cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Quark/Cache/videoCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2083 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.quicklook-thumbnails",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Miniatures — QuickLook",
+    "en": "QuickLook thumbnails"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.QuickLook.thumbnailcache"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1408 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.rbenv-download-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache de téléchargement — rbenv",
+    "en": "rbenv download cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.rbenv/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1860 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.rosetta-2-user-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Rosetta 2 user",
+    "en": "Rosetta 2 user cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.rosetta.update"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:4502 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.rpcs3-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — RPCS3",
+    "en": "RPCS3 logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/rpcs3/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2255 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.ruby-bundler-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Ruby Bundler",
+    "en": "Ruby Bundler cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.bundle/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1863 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.ruff-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Ruff",
+    "en": "Ruff cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/ruff"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:1140 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.safari-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Safari",
+    "en": "Safari cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.Safari"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2311 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.saved-application-states",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Saved application states",
+    "en": "Saved application states"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Saved Application State"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1403 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.senplayer-video-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — SenPlayer video",
+    "en": "SenPlayer video cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.wuziqi.SenPlayer/Data/tmp/videoCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2136 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.siri-suggestions-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Siri suggestions",
+    "en": "Siri suggestions cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Suggestions"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1415 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.sketch-app-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache d'application — Sketch",
+    "en": "Sketch app cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/com.bohemiancoding.sketch3/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:1303 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.sonarqube-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — SonarQube",
+    "en": "SonarQube cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.sonar/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5383 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.spacedrive-thumbnail-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Spacedrive thumbnail",
+    "en": "Spacedrive thumbnail cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/spacedrive/thumbnails"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2087 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.steam-app-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache d'application — Steam",
+    "en": "Steam app cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Steam/appcache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2222 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.steam-depot-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Steam depot",
+    "en": "Steam depot cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Steam/depotcache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2223 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.steam-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Steam",
+    "en": "Steam logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Steam/logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2225 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.steam-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache de shaders — Steam",
+    "en": "Steam shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Steam/steamapps/shadercache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2224 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.steam-web-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Steam web",
+    "en": "Steam web cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Steam/htmlcache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2221 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.stocks-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Cache — Stocks",
+    "en": "Stocks cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.stocks/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1438 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.stremio-server-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Stremio server",
+    "en": "Stremio server cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/stremio/stremio-server/stremio-cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2139 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.swift-package-manager-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Swift package manager",
+    "en": "Swift package manager cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/swift-package-manager"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:3751 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.terraform-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Terraform",
+    "en": "Terraform cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/terraform"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5373 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.tnpm-cache-directory",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "tnpm cache directory",
+    "en": "tnpm cache directory"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.tnpm/_cacache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:882 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.tnpm-logs",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Journaux — tnpm",
+    "en": "tnpm logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.tnpm/_logs"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:883 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.turbo-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Turbo",
+    "en": "Turbo cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.turbo/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2179 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.utm-sandbox-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — UTM sandbox",
+    "en": "UTM sandbox cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.utmapp.UTM/Data/Library/Caches"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2704 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.utm-temporary-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Fichiers temporaires — UTM",
+    "en": "UTM temporary files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.utmapp.UTM/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2705 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vagrant-temporary-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Vagrant",
+    "en": "Vagrant temporary files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.vagrant.d/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2834 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vim-temporary-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Vim",
+    "en": "Vim temporary files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.viminfo.tmp"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2284 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.virtualbox-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — VirtualBox",
+    "en": "VirtualBox cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/VirtualBox VMs/.cache"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2832 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vite-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Vite",
+    "en": "Vite cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.vite/cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2180 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vite-global-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Vite global",
+    "en": "Vite global cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/vite"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2181 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vivaldi-code-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de code — Vivaldi",
+    "en": "Vivaldi code cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Vivaldi/*/Code Cache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2519 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vivaldi-crash-reports",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Rapports de plantage — Vivaldi",
+    "en": "Vivaldi crash reports"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Vivaldi/Crashpad/completed"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2527 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vivaldi-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Vivaldi Dawn",
+    "en": "Vivaldi Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Vivaldi/*/DawnCache",
+    "~/Library/Application Support/Vivaldi/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2521 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vivaldi-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — Vivaldi",
+    "en": "Vivaldi GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Vivaldi/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2520 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vivaldi-gr-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Vivaldi GR",
+    "en": "Vivaldi GR shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Vivaldi/*/GrShaderCache",
+    "~/Library/Application Support/Vivaldi/GrShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2522 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vivaldi-graphite-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Vivaldi Graphite Dawn",
+    "en": "Vivaldi Graphite Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Vivaldi/*/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2523 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.vivaldi-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Vivaldi",
+    "en": "Vivaldi shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Vivaldi/ShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2524 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.wallpaper-aerials-temp-files",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "systemCaches",
+   "title": {
+    "fr": "Fichiers temporaires — Wallpaper aerials",
+    "en": "Wallpaper aerials temp files"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Containers/com.apple.wallpaper.extension.aerials/Data/tmp"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1436 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.warp-log",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Warp log",
+    "en": "Warp log"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Logs/warp.log"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2288 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.webkit-network-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — WebKit network",
+    "en": "WebKit network cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Caches/com.apple.WebKit.Networking"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:1406 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.webpack-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Webpack",
+    "en": "Webpack cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/webpack"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:2182 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.wetype-dict-update-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — WeType dict update",
+    "en": "WeType dict update cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/WeType/DictUpdate"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2298 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.wetype-image-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — WeType image",
+    "en": "WeType image cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/WeType/com.onevcat.Kingfisher.ImageCache.WeType"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2297 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.wget-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — wget",
+    "en": "wget cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/wget"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7416 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.wondershare-installer-payload",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Wondershare installer payload",
+    "en": "Wondershare installer payload"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/com.wondershare.Installer"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:7393 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.yandex-dawn-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache — Yandex Dawn",
+    "en": "Yandex Dawn cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Yandex/YandexBrowser/GraphiteDawnCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2494 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.yandex-gpu-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache GPU — Yandex",
+    "en": "Yandex GPU cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Yandex/YandexBrowser/*/GPUCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2495 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.yandex-gr-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Yandex GR",
+    "en": "Yandex GR shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Yandex/YandexBrowser/GrShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2493 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.yandex-shader-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "browserCaches",
+   "title": {
+    "fr": "Cache de shaders — Yandex",
+    "en": "Yandex shader cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Application Support/Yandex/YandexBrowser/ShaderCache"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/user.sh:2492 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.zed-logs",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "userLogs",
+   "title": {
+    "fr": "Journaux — Zed",
+    "en": "Zed logs"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/Library/Logs/Zed"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:641 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.zig-cache",
+   "version": 1,
+   "category": "devJunk",
+   "group": "packageManagers",
+   "title": {
+    "fr": "Cache — Zig",
+    "en": "Zig cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.cache/zig"
+   ],
+   "keepContainer": true,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/dev.sh:5364 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  },
+  {
+   "id": "mole.zsh-completion-cache",
+   "version": 1,
+   "category": "systemJunk",
+   "group": "appCaches",
+   "title": {
+    "fr": "Cache — Zsh completion",
+    "en": "Zsh completion cache"
+   },
+   "explanation": {
+    "fr": "Fichiers temporaires recréés automatiquement par l'application ou le système.",
+    "en": "Temporary files the app or the system recreates automatically."
+   },
+   "consequence": {
+    "fr": "Aucune donnée perdue. L'élément concerné peut être un peu plus lent la prochaine fois.",
+    "en": "No data is lost. The item may be a little slower next time."
+   },
+   "risk": "safe",
+   "regenerable": true,
+   "mode": "delete",
+   "preselect": true,
+   "paths": [
+    "~/.zcompdump*"
+   ],
+   "keepContainer": false,
+   "exclude": [],
+   "source": "Mole (tw93/Mole, GPL-3.0) lib/clean/app_caches.sh:2282 @ 32460ce2784f",
+   "verified": "2026-12-06"
+  }
+ ]
+}
