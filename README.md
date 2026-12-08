@@ -2,7 +2,7 @@
   <img src="assets/media/mactendly.png" width="100" height="100" alt="MacTendly app icon">
   <h1>MacTendly</h1>
   <p>See what’s using space, find files you no longer need, and check the health of your Mac.</p>
-  <p><a href="https://github.com/NeyRoxWZ/MacTendly/releases/latest"><strong>Download MacTendly 0.8.1</strong></a> · <a href="#installation">Installation</a> · <a href="#build-from-source">Build from source</a></p>
+  <p><a href="https://github.com/NeyRoxWZ/MacTendly/releases/latest"><strong>Download MacTendly 0.8.1</strong></a> · <a href="https://neyroxwz.github.io/MacTendly/">Website</a> · <a href="#installation">Installation</a> · <a href="#build-from-source">Build from source</a></p>
   <p>Free and open source · macOS 14 or later · 19 languages</p>
   <img src="assets/media/mactendly.gif" width="1000" alt="MacTendly demo showing Smart Scan, Cleanup, Performance, and Applications">
 </div>

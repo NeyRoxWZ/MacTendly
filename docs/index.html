@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#09130f">
+  <meta name="description" content="MacTendly is a free, open-source Mac app for understanding your storage, finding duplicates, and checking the health of your Mac.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MacTendly — Make room on your Mac">
+  <meta property="og:description" content="See what’s taking up space, review what you can clean up, and check the health of your Mac.">
+  <meta property="og:url" content="https://neyroxwz.github.io/MacTendly/">
+  <meta property="og:image" content="https://neyroxwz.github.io/MacTendly/site/smart-scan.webp">
+  <meta property="og:image:alt" content="MacTendly’s Smart Scan window">
+  <link rel="canonical" href="https://neyroxwz.github.io/MacTendly/">
+  <link rel="icon" href="site/icon.png" type="image/png">
+  <link rel="stylesheet" href="site/styles.css">
+  <script src="site/showcase.js" defer></script>
+  <title>MacTendly — Make room on your Mac</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="Main navigation">
+      <a class="brand" href="./">
+        <img src="site/icon.png" width="32" height="32" alt="">
+        <span>MacTendly</span>
+      </a>
+      <div class="navigation-links">
+        <a href="#features">Features</a>
+        <a href="#install">Installation</a>
+        <a class="repository" href="https://github.com/NeyRoxWZ/MacTendly">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> A free, open-source macOS app</p>
+          <h1 id="headline">Make room<br>on your Mac.</h1>
+          <p class="intro">See what’s taking up space, find files you no longer need, and review the health of your Mac in one place.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/NeyRoxWZ/MacTendly/releases/download/v0.8.1/MacTendly-0.8.1.dmg">Download for macOS <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/NeyRoxWZ/MacTendly/releases/latest">Release notes <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="requirements">Version 0.8.1 <span aria-hidden="true">·</span> macOS 14+ <span aria-hidden="true">·</span> Apple silicon &amp; Intel</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="site/mac-art.webp" width="777" height="780" alt="" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap facts" aria-label="About MacTendly">
+      <p><strong>Local scans</strong><span>Files are analyzed on your Mac.</span></p>
+      <p><strong>Review first</strong><span>You choose what to clean up.</span></p>
+      <p><strong>19 languages</strong><span>Follows your system language.</span></p>
+    </div>
+
+    <section id="features" class="wrap product" aria-labelledby="features-title">
+      <div class="section-heading">
+        <h2 id="features-title">A closer look.</h2>
+        <p>Start with a quick overview, then inspect the details that matter to you.</p>
+      </div>
+
+      <div class="showcase" data-showcase>
+        <div class="showcase-nav" role="tablist" aria-label="MacTendly features" hidden>
+          <button type="button" id="tab-scan" role="tab" aria-selected="true" aria-controls="panel-scan">Smart Scan</button>
+          <button type="button" id="tab-cleanup" role="tab" aria-selected="false" aria-controls="panel-cleanup" tabindex="-1">Cleanup</button>
+          <button type="button" id="tab-performance" role="tab" aria-selected="false" aria-controls="panel-performance" tabindex="-1">Performance</button>
+          <button type="button" id="tab-applications" role="tab" aria-selected="false" aria-controls="panel-applications" tabindex="-1">Applications</button>
+        </div>
+        <figure id="panel-scan" class="showcase-panel" data-panel>
+          <figcaption><strong>Start with Smart Scan.</strong> Review cleanup opportunities, duplicates, performance, app updates, and security settings in one pass.</figcaption>
+          <img src="site/smart-scan.webp" width="1120" height="777" alt="The Smart Scan screen of MacTendly on macOS, with a green laptop illustration and the Scan button." loading="lazy">
+        </figure>
+        <figure id="panel-cleanup" class="showcase-panel" data-panel>
+          <figcaption><strong>Find files you can clear.</strong> Inspect caches, temporary files, and other cleanup suggestions before making changes.</figcaption>
+          <img src="site/cleanup.webp" width="1120" height="777" alt="MacTendly’s blue Cleanup screen, with a broom illustration and a list of areas to scan." loading="lazy">
+        </figure>
+        <figure id="panel-performance" class="showcase-panel" data-panel>
+          <figcaption><strong>See what’s running.</strong> Review login items, background items, and performance measurements.</figcaption>
+          <img src="site/performance.webp" width="1120" height="777" alt="MacTendly’s orange Performance screen, with a speedometer illustration." loading="lazy">
+        </figure>
+        <figure id="panel-applications" class="showcase-panel" data-panel>
+          <figcaption><strong>Keep track of your apps.</strong> See what’s installed, check for updates, and review leftover files.</figcaption>
+          <img src="site/applications.webp" width="1120" height="777" alt="MacTendly’s Applications screen, with a blue stack of cubes and tools for managing installed apps." loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="install" class="wrap install" aria-labelledby="install-title">
+      <div class="install-card">
+        <div>
+          <h2 id="install-title">Install MacTendly.</h2>
+          <p>Free to use, with the source available under GPL-3.0.</p>
+          <a class="button button-primary" href="https://github.com/NeyRoxWZ/MacTendly/releases/download/v0.8.1/MacTendly-0.8.1.dmg">Download for macOS <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="install-steps">
+          <ol>
+            <li>Download and open the DMG.</li>
+            <li>Drag MacTendly into <strong>Applications</strong>.</li>
+            <li>Open MacTendly from <strong>Applications</strong>.</li>
+          </ol>
+          <p>The app is signed locally. macOS may ask you to confirm the first launch. <a href="https://support.apple.com/en-us/102445">Apple’s guide to app verification <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="brand" href="./">
+      <img src="site/icon.png" width="26" height="26" alt="">
+      <span>MacTendly</span>
+    </a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/NeyRoxWZ/MacTendly">Source code</a>
+      <a href="https://github.com/NeyRoxWZ/MacTendly/issues/new">Report an issue</a>
+      <a href="https://github.com/NeyRoxWZ/MacTendly/blob/main/LICENSE">GPL-3.0</a>
+    </nav>
+  </footer>
+</body>
+</html>
