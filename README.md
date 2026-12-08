@@ -29,7 +29,7 @@ MacTendly fonctionne sans compte, sans publicité et sans télémétrie. Les ana
 2. Ouvrez le fichier et glissez MacTendly dans **Applications**.
 3. Lancez MacTendly depuis **Applications**.
 
-Cette première version publique est une **préversion**. Le binaire contient les versions Apple Silicon et Intel. Les essais ont été effectués sur Apple Silicon. Le fonctionnement sur un Mac Intel reste à confirmer.
+Le binaire de cette première version publique contient les versions Apple Silicon et Intel. Les essais ont été effectués sur Apple Silicon. Le fonctionnement sur un Mac Intel reste à confirmer.
 
 L’application est signée localement et sans notarisation Apple. Au premier lancement, macOS peut afficher un avertissement. [Explications d’Apple sur la vérification des apps](https://support.apple.com/fr-fr/102445).
 
@@ -73,6 +73,6 @@ MacTendly is a free, open-source Mac utility for reviewing storage, finding dupl
 2. Open the disk image, drag MacTendly to **Applications**, and launch it from there.
 3. Choose your language in MacTendly’s settings, or keep the macOS language. Reopen the app to apply a manual language change.
 
-This is a **pre-release** for macOS 14 or later. It contains both Apple Silicon and Intel builds. It was tested on Apple Silicon. Testing on a physical Intel Mac is still pending. The app is locally signed and has not been notarized by Apple, so macOS may display a warning at first launch. [Apple’s explanation of app verification](https://support.apple.com/en-us/102445).
+This first public release requires macOS 14 or later. It contains both Apple Silicon and Intel builds. It was tested on Apple Silicon. Testing on a physical Intel Mac is still pending. The app is locally signed and has not been notarized by Apple, so macOS may display a warning at first launch. [Apple’s explanation of app verification](https://support.apple.com/en-us/102445).
 
 The release page includes the DMG’s SHA-256 checksum. The source code is licensed under [GPL-3.0](LICENSE), with [third-party notices](THIRD_PARTY_NOTICES.md) listed separately.
