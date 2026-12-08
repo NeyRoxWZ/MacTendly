@@ -16,80 +16,90 @@
   <link rel="icon" href="site/icon.png" type="image/png">
   <link rel="stylesheet" href="site/styles.css?v=5">
   <link rel="stylesheet" href="site/demo.css?v=3">
-  <script src="site/langue.js?v=1" defer></script>
-  <script src="site/traductions.js?v=1" defer></script>
-  <script src="site/showcase.js?v=5" defer></script>
-  <link rel="stylesheet" href="site/pied-de-page.css?v=2">
+  <script src="site/langue.js?v=2" defer></script>
+  <script src="site/traductions.js?v=2" defer></script>
+  <script src="site/showcase.js?v=6" defer></script>
+  <link rel="stylesheet" href="site/pied-de-page.css?v=3">
   <script src="site/pied-de-page.js?v=1" defer></script>
   <title>MacTendly — Make room on your Mac</title>
+  <link rel="stylesheet" href="site/family.css?v=1">
+  <link rel="stylesheet" href="site/famille.css?v=1">
+  <script src="site/famille.js?v=1" defer></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <nav class="wrap navigation" aria-label="Main navigation">
-      <a class="brand" href="./" aria-label="MacTendly">
-        <img src="site/icon.png" width="32" height="32" alt="">
-        <span>MacTendly</span>
-      </a>
-      <div class="navigation-links">
-        <a href="#features">Live demo</a>
-        <a href="#install">Download</a>
-        <a class="repository" href="https://github.com/NeyRoxWZ/MacTendly">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-      <select id="lang" data-site-language="MacTendly" aria-label="Website language"><option value="en">EN</option><option value="fr">FR</option></select>
+<body class="family mactendly-site"><a class="skip suite-skip" href="#top"><span>Skip to content</span></a>
+<header class="family-header">
+  <div class="family-nav">
+    <a class="family-brand" href="#top" aria-label="MacTendly"><img src="site/icon.png" alt="" width="28" height="28"><span>MacTendly</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#demo"><span>Live demo</span></a>
+      <a href="#download"><span>Download</span></a>
+      <a class="family-github" href="https://github.com/NeyRoxWZ/MacTendly">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true"></span> A free, open-source macOS app</p>
-          <h1 id="headline">Make room<br>on your Mac.</h1>
-          <p class="intro">See what’s taking up space, find files you no longer need, and review the health of your Mac in one place.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/NeyRoxWZ/MacTendly/releases/download/v0.8.1/MacTendly-0.8.1.dmg">Download for macOS <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="https://github.com/NeyRoxWZ/MacTendly/releases/latest">Release notes <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="requirements">Version 0.8.1 <span aria-hidden="true">·</span> macOS 14+ <span aria-hidden="true">·</span> Apple silicon &amp; Intel</p>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="site/mac-art.webp" width="777" height="780" alt="" fetchpriority="high">
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap facts" aria-label="About MacTendly">
-      <p><strong>Local scans</strong><span>Files are analyzed on your Mac.</span></p>
-      <p><strong>Review first</strong><span>You choose what to clean up.</span></p>
-      <p><strong>19 languages</strong><span>Follows your system language.</span></p>
+    <div class="site-language" data-site-language="MacTendly" role="group" aria-label="Website language">
+      <button type="button" lang="en" aria-label="English" data-language-choice="en" aria-pressed="true">EN</button>
+      <button type="button" lang="fr" aria-label="Français" data-language-choice="fr" aria-pressed="false">FR</button>
     </div>
-
-    <section id="features" class="wrap product" aria-labelledby="features-title">
-      <div class="section-heading">
-        <h2 id="features-title">Try MacTendly.</h2>
-        <p>Explore the interface and try an analysis. The demo uses sample data only.</p>
-      </div>
-      <div class="demo" data-demo hidden>
+  </div>
+</header>
+<main id="top">
+<section class="family-hero" aria-labelledby="headline">
+<div class="wrap family-hero-grid">
+<div>
+      <p class="family-eyebrow">A free, open-source macOS app</p>
+      <h1 id="headline">Make room<br>on your Mac.</h1>
+      <p class="family-intro">See what’s taking up space, find duplicates, and review the health of your Mac.</p>
+      <div class="family-actions"><a class="family-button" href="https://github.com/NeyRoxWZ/MacTendly/releases/download/v0.8.1/MacTendly-0.8.1.dmg"><span>Download for macOS</span> <span aria-hidden="true">↓</span></a>
+      <a class="family-link" href="#demo"><span>Try the demo</span></a>
+</div>
+      <p class="family-requirements">v0.8.1 · macOS 14+ · Apple silicon & Intel</p>
+</div>
+      <div class="family-art" aria-hidden="true"><img src="site/mac-art.webp" width="360" height="360" alt="" fetchpriority="high">
+</div>
+</div>
+</section>
+<div class="wrap family-facts">
+<p><strong>Local scans</strong><span>Files are analyzed on your Mac.</span>
+</p>
+<p><strong>Review first</strong><span>You choose what to clean up.</span>
+</p>
+<p><strong>19 languages</strong><span>Follows your system language.</span>
+</p>
+</div>
+<section class="wrap suite-section" id="demo"><span id="features"></span>
+<div class="suite-heading">
+<h2>Try it here.</h2>
+<p>Follow the steps to try the real workflow with sample data.</p>
+</div>
+<ol class="suite-guide" data-demo-guide><li><b>1</b><span>Start Smart Scan</span></li><li><b>2</b><span>Review a result</span></li><li><b>3</b><span>Choose what to apply</span></li>
+</ol>
+<div class="demo" data-demo hidden>
         <div class="demo-frame">
-          <div class="demo-traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="demo-traffic" aria-hidden="true"><i></i><i></i><i></i>
+</div>
           <aside class="demo-sidebar" aria-label="MacTendly sidebar">
             <button type="button" class="demo-collapse" data-action="collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><span aria-hidden="true"></span></button>
-            <nav class="demo-nav" aria-label="MacTendly modules" data-modules></nav>
+            <nav class="demo-nav" aria-label="MacTendly modules" data-modules>
+</nav>
           </aside>
           <div class="demo-main">
-            <div class="demo-viewport"><div class="demo-page" data-demo-main></div></div>
+            <div class="demo-viewport">
+<div class="demo-page" data-demo-main>
+</div>
+</div>
             <div class="demo-action" data-demo-action hidden>
               <button type="button" class="demo-circle" data-action="scan">Scan</button>
-              <div class="demo-ring" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden></div>
+              <div class="demo-ring" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+</div>
             </div>
           </div>
         </div>
-        <p class="demo-status" data-status role="status"></p>
+        <p class="demo-status" data-status role="status">
+</p>
         <dialog class="demo-dialog" aria-labelledby="demo-confirm-title">
           <form method="dialog">
             <h3 id="demo-confirm-title">Apply changes?</h3>
-            <p data-confirm-copy></p>
+            <p data-confirm-copy>
+</p>
             <div class="demo-dialog-actions">
               <button value="cancel" class="demo-button" autofocus>Cancel</button>
               <button value="apply" class="demo-button demo-primary">Apply</button>
@@ -98,28 +108,103 @@
         </dialog>
       </div>
       <noscript><img class="demo-fallback" src="site/smart-scan.webp" width="1120" height="777" alt="MacTendly Smart Scan on macOS"></noscript>
-    </section>
-
-    <section id="install" class="wrap install" aria-labelledby="install-title">
-      <div class="install-card">
-        <div>
-          <h2 id="install-title">Install MacTendly.</h2>
-          <p>Free to use, with the source available under GPL-3.0.</p>
-          <a class="button button-primary" href="https://github.com/NeyRoxWZ/MacTendly/releases/download/v0.8.1/MacTendly-0.8.1.dmg">Download for macOS <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="install-steps">
-          <ol>
-            <li>Download and open the DMG.</li>
-            <li>Drag MacTendly into <strong>Applications</strong>.</li>
-            <li>Open MacTendly from <strong>Applications</strong>.</li>
-          </ol>
-          <p>The app is signed locally. macOS may ask you to confirm the first launch. <a href="https://support.apple.com/en-us/102445">Apple’s guide to app verification <span aria-hidden="true">↗</span></a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="family-footer">
+</section>
+<section class="wrap suite-section" id="capabilities">
+<div class="suite-heading">
+<h2>A closer look at your Mac.</h2>
+</div>
+<div class="suite-bento">
+<article class="suite-card suite-card-wide">
+<div class="suite-viz" aria-hidden="true"><img src="site/mac-art.webp" alt="">
+</div>
+<h3>Review one Smart Scan</h3>
+<p>Review space, app updates, security, and performance in one pass.</p>
+</article>
+<article class="suite-card">
+<div class="suite-viz" aria-hidden="true"><img src="site/demo/storageMap.webp" alt="">
+</div>
+<h3>See your storage</h3>
+<p>Find the folders and files taking up the most space.</p>
+</article>
+<article class="suite-card">
+<div class="suite-viz" aria-hidden="true"><img src="site/demo/myFiles.webp" alt="">
+</div>
+<h3>Sort duplicates</h3>
+<p>Compare identical files before choosing which copies to keep.</p>
+</article>
+<article class="suite-card suite-card-wide">
+<div class="suite-viz" aria-hidden="true"><img src="site/demo/cleanup.webp" alt="">
+</div>
+<h3>Review before cleaning</h3>
+<p>Open a category to inspect caches, logs, or other files before applying a selection.</p>
+</article>
+</div>
+</section>
+<section class="wrap suite-section" id="privacy">
+<div class="suite-heading">
+<h2>Private by design.</h2>
+</div>
+<div class="suite-privacy-grid">
+<article class="suite-card">
+<h3>Scans run locally</h3>
+<p>File analysis stays on your Mac.</p>
+</article>
+<article class="suite-card">
+<h3>You choose</h3>
+<p>Review a selection before applying cleanup actions.</p>
+</article>
+<article class="suite-card">
+<h3>No account</h3>
+<p>MacTendly works without accounts or telemetry. Update checks and optional antivirus signatures use the network.</p>
+</article>
+</div>
+</section>
+<section class="wrap suite-section" id="download"><span id="install"></span>
+<div class="suite-heading">
+<h2>Download MacTendly.</h2>
+</div>
+<div class="suite-download-grid">
+<article class="suite-card suite-download-card"><img src="site/icon.png" alt="" width="64" height="64">
+<h3>macOS</h3>
+<p>macOS 14+ · Apple silicon & Intel</p><a class="family-button" href="https://github.com/NeyRoxWZ/MacTendly/releases/download/v0.8.1/MacTendly-0.8.1.dmg"><span>Download for Mac</span> <span aria-hidden="true">↓</span></a>
+<div class="suite-first-run"><strong>Opening the app for the first time</strong>
+<p>Open the DMG and drag the app into Applications. If macOS asks you to confirm, follow the prompt in System Settings → Privacy &amp; Security.</p>
+</div>
+<div class="suite-brew">
+<h3>Install with Homebrew</h3>
+<div class="suite-code"><pre><code>brew tap neyroxwz/mactendly https://github.com/NeyRoxWZ/MacTendly
+brew install --cask neyroxwz/mactendly/mactendly</code></pre><button type="button" data-copy-command><span>Copy</span></button>
+</div>
+<div class="suite-copy-status" role="status">
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="wrap suite-section" id="faq">
+<div class="suite-heading">
+<h2>Frequently asked questions.</h2>
+</div>
+<div class="suite-faq">
+<details>
+<summary><span>Does an analysis remove files?</span>
+</summary>
+<p>An analysis shows what it found. Open a category and confirm a selection to apply a cleanup action.</p>
+</details>
+<details>
+<summary><span>Which Macs are supported?</span>
+</summary>
+<p>The universal download supports Apple silicon and Intel Macs running macOS 14 or later.</p>
+</details>
+<details>
+<summary><span>Does MacTendly check for updates?</span>
+</summary>
+<p>Yes. You can also check manually from Settings → About.</p>
+</details>
+</div>
+</section>
+</main>
+<footer class="family-footer">
     <div class="family-footer-mark" aria-hidden="true">MacTendly</div>
     <div class="wrap footer">
       <a class="brand" href="./">

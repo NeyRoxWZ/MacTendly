@@ -144,6 +144,7 @@ const state = {
   history: [{ title: "Smart Scan completed", detail: "Sample activity", kind: "Scans" }],
 };
 
+const demoGuide = [...document.querySelectorAll("[data-demo-guide] li")];
 const scene = root.querySelector("[data-demo-main]");
 const navigation = root.querySelector("[data-modules]");
 const frame = root.querySelector(".demo-frame");
@@ -529,6 +530,11 @@ function render({ direction = 0, cascade = false } = {}) {
   const toolSearch = scene.querySelector("[data-tool-search]");
   if (toolSearch) toolSearch.value = state.toolQuery;
   setAction(...control);
+  const step = state.reviewFromSmart || state.smartDone ? 2 : state.results.has("smartScan") ? 1 : 0;
+  demoGuide.forEach((item, index) => {
+    if (index === step) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+  });
   notice.textContent = localizedText(state.status);
   if (scan?.id === "smartScan" && section === scan.id) updateSmartTiles(scan.progress);
 }

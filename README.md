@@ -39,6 +39,15 @@ To verify the download, run this command in the folder containing the DMG and co
 shasum -a 256 MacTendly-0.8.1.dmg
 ```
 
+### Homebrew (macOS)
+
+The project’s Homebrew tap installs the macOS app.
+
+```bash
+brew tap neyroxwz/mactendly https://github.com/NeyRoxWZ/MacTendly
+brew install --cask neyroxwz/mactendly/mactendly
+```
+
 ## MacTendly updates
 
 MacTendly checks GitHub for a new public release when you first launch the app and then daily while it’s running. You can also check manually in **Settings → About → Check for MacTendly Updates**.
