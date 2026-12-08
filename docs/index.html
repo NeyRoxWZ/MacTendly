@@ -14,8 +14,9 @@
   <meta property="og:image:alt" content="MacTendly’s Smart Scan window">
   <link rel="canonical" href="https://neyroxwz.github.io/MacTendly/">
   <link rel="icon" href="site/icon.png" type="image/png">
-  <link rel="stylesheet" href="site/styles.css?v=3">
-  <script src="site/showcase.js" defer></script>
+  <link rel="stylesheet" href="site/styles.css?v=4">
+  <link rel="stylesheet" href="site/demo.css">
+  <script src="site/showcase.js?v=2" defer></script>
   <title>MacTendly — Make room on your Mac</title>
 </head>
 <body>
@@ -27,7 +28,7 @@
         <span>MacTendly</span>
       </a>
       <div class="navigation-links">
-        <a href="#features">Features</a>
+        <a href="#features">Live demo</a>
         <a href="#install">Installation</a>
         <a class="repository" href="https://github.com/NeyRoxWZ/MacTendly">GitHub <span aria-hidden="true">↗</span></a>
       </div>
@@ -61,34 +62,31 @@
 
     <section id="features" class="wrap product" aria-labelledby="features-title">
       <div class="section-heading">
-        <h2 id="features-title">A closer look.</h2>
-        <p>Start with a quick overview, then inspect the details that matter to you.</p>
+        <h2 id="features-title">Try MacTendly.</h2>
+        <p>Explore the interface and try an analysis. The demo uses sample data only.</p>
       </div>
-
-      <div class="showcase" data-showcase>
-        <div class="showcase-nav" role="tablist" aria-label="MacTendly features" hidden>
-          <button type="button" id="tab-scan" role="tab" aria-selected="true" aria-controls="panel-scan">Smart Scan</button>
-          <button type="button" id="tab-cleanup" role="tab" aria-selected="false" aria-controls="panel-cleanup" tabindex="-1">Cleanup</button>
-          <button type="button" id="tab-performance" role="tab" aria-selected="false" aria-controls="panel-performance" tabindex="-1">Performance</button>
-          <button type="button" id="tab-applications" role="tab" aria-selected="false" aria-controls="panel-applications" tabindex="-1">Applications</button>
+      <div class="demo" data-demo hidden>
+        <div class="demo-frame">
+          <div class="demo-traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+          <aside class="demo-sidebar" aria-label="MacTendly sidebar">
+            <button type="button" class="demo-collapse" data-action="collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><span aria-hidden="true"></span></button>
+            <nav class="demo-nav" aria-label="MacTendly modules" data-modules></nav>
+          </aside>
+          <div class="demo-main" data-demo-main></div>
         </div>
-        <figure id="panel-scan" class="showcase-panel" data-panel>
-          <img src="site/smart-scan.webp" width="1120" height="777" alt="The Smart Scan screen of MacTendly on macOS, with a green laptop illustration and the Scan button." loading="lazy">
-          <figcaption><strong>Start with Smart Scan.</strong> Review cleanup opportunities, duplicates, performance, app updates, and security settings in one pass.</figcaption>
-        </figure>
-        <figure id="panel-cleanup" class="showcase-panel" data-panel>
-          <img src="site/cleanup.webp" width="1120" height="777" alt="MacTendly’s blue Cleanup screen, with a broom illustration and a list of areas to scan." loading="lazy">
-          <figcaption><strong>Find files you can clear.</strong> Inspect caches, temporary files, and other cleanup suggestions before making changes.</figcaption>
-        </figure>
-        <figure id="panel-performance" class="showcase-panel" data-panel>
-          <img src="site/performance.webp" width="1120" height="777" alt="MacTendly’s orange Performance screen, with a speedometer illustration." loading="lazy">
-          <figcaption><strong>See what’s running.</strong> Review login items, background items, and performance measurements.</figcaption>
-        </figure>
-        <figure id="panel-applications" class="showcase-panel" data-panel>
-          <img src="site/applications.webp" width="1120" height="777" alt="MacTendly’s Applications screen, with a blue stack of cubes and tools for managing installed apps." loading="lazy">
-          <figcaption><strong>Keep track of your apps.</strong> See what’s installed, check for updates, and review leftover files.</figcaption>
-        </figure>
+        <p class="demo-status" data-status role="status"></p>
+        <dialog class="demo-dialog" aria-labelledby="demo-confirm-title">
+          <form method="dialog">
+            <h3 id="demo-confirm-title">Apply changes?</h3>
+            <p data-confirm-copy></p>
+            <div class="demo-dialog-actions">
+              <button value="cancel" class="demo-button" autofocus>Cancel</button>
+              <button value="apply" class="demo-button demo-primary">Apply</button>
+            </div>
+          </form>
+        </dialog>
       </div>
+      <noscript><img class="demo-fallback" src="site/smart-scan.webp" width="1120" height="777" alt="MacTendly Smart Scan on macOS"></noscript>
     </section>
 
     <section id="install" class="wrap install" aria-labelledby="install-title">
