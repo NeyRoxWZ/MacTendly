@@ -2,7 +2,7 @@
   <img src="assets/media/mactendly.png" width="100" height="100" alt="MacTendly app icon">
   <h1>MacTendly</h1>
   <p>See what’s using space, find files you no longer need, and check the health of your Mac.</p>
-  <p><a href="https://github.com/NeyRoxWZ/MacTendly/releases/latest"><strong>Download MacTendly 0.8.0</strong></a> · <a href="#installation">Installation</a> · <a href="#build-from-source">Build from source</a></p>
+  <p><a href="https://github.com/NeyRoxWZ/MacTendly/releases/latest"><strong>Download MacTendly 0.8.1</strong></a> · <a href="#installation">Installation</a> · <a href="#build-from-source">Build from source</a></p>
   <p>Free and open source · macOS 14 or later · 19 languages</p>
   <img src="assets/media/mactendly.gif" width="1000" alt="MacTendly demo showing Smart Scan, Cleanup, Performance, and Applications">
 </div>
@@ -25,7 +25,7 @@ MacTendly runs without an account, ads, or telemetry. File scans run locally on 
 
 ## Installation
 
-1. Download `MacTendly-0.8.0.dmg` from the [release page](https://github.com/NeyRoxWZ/MacTendly/releases/tag/v0.8.0).
+1. Download `MacTendly-0.8.1.dmg` from the [release page](https://github.com/NeyRoxWZ/MacTendly/releases/tag/v0.8.1).
 2. Open the disk image and drag MacTendly into **Applications**.
 3. Launch MacTendly from **Applications**.
 
@@ -36,12 +36,16 @@ The app is locally signed and has not been notarized by Apple. macOS may display
 To verify the download, run this command in the folder containing the DMG and compare the result with the SHA-256 checksum on the release page.
 
 ```bash
-shasum -a 256 MacTendly-0.8.0.dmg
+shasum -a 256 MacTendly-0.8.1.dmg
 ```
 
 ## MacTendly updates
 
-Starting with 0.8.0, MacTendly checks GitHub for a new public release when you first launch the app and then daily while it’s running. You can also check manually in **Settings → About → Check for MacTendly Updates**. When an update is available, MacTendly opens the release page at your request so you can download and install it. If you’re using 0.7.0, install 0.8.0 manually to start receiving update alerts.
+MacTendly checks GitHub for a new public release when you first launch the app and then daily while it’s running. You can also check manually in **Settings → About → Check for MacTendly Updates**.
+
+Starting with 0.8.1, click **Install** to download, verify, and install the update from MacTendly. The app attempts to reopen the new version. If macOS asks you to confirm, follow its prompt in **System Settings → Privacy & Security**, then click **Relaunch Now** in MacTendly if needed. If you cancel or the new version fails to open, MacTendly restores the previous version.
+
+If you’re using 0.8.0 or earlier, install 0.8.1 from the DMG once to enable in-app installation for future releases.
 
 ## Languages
 
@@ -51,7 +55,7 @@ Arabic, Brazilian Portuguese, Dutch, English, French, German, Hindi, Indonesian,
 
 ## Build from source
 
-MacTendly is built with Swift and SwiftUI. Install a recent version of Xcode. Version 0.8.0 was built with Xcode 27.2.
+MacTendly is built with Swift and SwiftUI. Install a recent version of Xcode. Version 0.8.1 was built with Xcode 27.2.
 
 ```bash
 swift test

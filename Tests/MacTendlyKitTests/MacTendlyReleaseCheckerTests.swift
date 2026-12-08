@@ -38,7 +38,10 @@ struct MacTendlyReleaseCheckerTests {
             "tag_name": tag,
             "draft": draft,
             "prerelease": prerelease,
-            "assets": [["name": "MacTendly-\(tag.dropFirst()).dmg", "state": assetState]],
+            "assets": [
+                ["name": "MacTendly-\(tag.dropFirst()).dmg", "state": assetState],
+                ["name": "MacTendly-\(tag.dropFirst()).dmg.sha256", "state": "uploaded"],
+            ],
         ])
     }
 }

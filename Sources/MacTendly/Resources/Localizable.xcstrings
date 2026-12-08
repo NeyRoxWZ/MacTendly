@@ -2,6 +2,790 @@
   "sourceLanguage": "fr",
   "version": "1.0",
   "strings": {
+    "Si macOS vous demande de confirmer l’ouverture de MacTendly, allez dans Réglages Système → Confidentialité et sécurité, puis choisissez « Ouvrir quand même ». Revenez ici et cliquez sur « Relancer maintenant ».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If macOS asks you to confirm opening MacTendly, go to System Settings → Privacy & Security and choose Open Anyway. Return here and click Relaunch Now."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا طلب macOS تأكيد فتح MacTendly، فانتقل إلى إعدادات النظام ← الخصوصية والأمان واختر «فتح على أي حال». عُد إلى هنا وانقر على «إعادة التشغيل الآن»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn macOS Sie bittet, das Öffnen von MacTendly zu bestätigen, wählen Sie unter Systemeinstellungen → Datenschutz & Sicherheit „Dennoch öffnen“. Kehren Sie hierher zurück und klicken Sie auf „Jetzt neu starten“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si macOS te pide confirmar la apertura de MacTendly, ve a Ajustes del Sistema → Privacidad y seguridad y elige «Abrir de todos modos». Vuelve aquí y haz clic en «Reiniciar ahora»."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर macOS, MacTendly खोलने की पुष्टि माँगे, तो सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा में जाएँ और «फिर भी खोलें» चुनें। यहाँ वापस आकर «अभी दोबारा खोलें» पर क्लिक करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika macOS meminta konfirmasi untuk membuka MacTendly, buka Pengaturan Sistem → Privasi & Keamanan dan pilih Tetap Buka. Kembali ke sini dan klik Buka Ulang Sekarang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se macOS chiede di confermare l’apertura di MacTendly, vai in Impostazioni di Sistema → Privacy e sicurezza e scegli «Apri comunque». Torna qui e fai clic su «Riavvia ora»."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSからMacTendlyを開く確認を求められた場合は、「システム設定」→「プライバシーとセキュリティ」で「このまま開く」を選んでください。その後、ここに戻って「今すぐ再起動」をクリックしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS에서 MacTendly를 열 것인지 확인하라는 메시지가 표시되면 시스템 설정 → 개인정보 보호 및 보안으로 이동하여 ‘확인 없이 열기’를 선택하세요. 여기로 돌아와 ‘지금 다시 시작’을 클릭하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als macOS vraagt om te bevestigen dat je MacTendly wilt openen, ga je naar Systeeminstellingen → Privacy en beveiliging en kies je ‘Open toch’. Ga hierna terug en klik op ‘Start nu opnieuw’."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli macOS poprosi o potwierdzenie otwarcia MacTendly, przejdź do Ustawień systemowych → Prywatność i ochrona i wybierz „Otwórz mimo to”. Wróć tutaj i kliknij „Uruchom ponownie teraz”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se o macOS pedir confirmação para abrir o MacTendly, acesse Ajustes do Sistema → Privacidade e Segurança e escolha «Abrir Mesmo Assim». Volte aqui e clique em «Reiniciar agora»."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если macOS запросит подтверждение открытия MacTendly, перейдите в «Системные настройки» → «Конфиденциальность и безопасность» и выберите «Всё равно открыть». Вернитесь сюда и нажмите «Перезапустить сейчас»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS, MacTendly’yi açmak için onay isterse Sistem Ayarları → Gizlilik ve Güvenlik bölümüne gidip “Yine de Aç”ı seçin. Buraya dönüp “Şimdi yeniden başlat”ı tıklayın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо macOS попросить підтвердити відкриття MacTendly, перейдіть до «Системні параметри» → «Приватність і безпека» та виберіть «Усе одно відкрити». Поверніться сюди й натисніть «Перезапустити зараз»."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu macOS yêu cầu xác nhận mở MacTendly, hãy vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật và chọn Vẫn mở. Quay lại đây rồi bấm Khởi chạy lại ngay."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果 macOS 要求确认打开 MacTendly，请前往“系统设置”→“隐私与安全性”，选择“仍要打开”。返回这里并点按“立即重新启动”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果 macOS 要求確認打開 MacTendly，請前往「系統設定」→「隱私權與安全性」，選擇「強制打開」。回到這裡並按一下「立即重新啟動」。"
+          }
+        }
+      }
+    },
+    "Installer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تثبيت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इंस्टॉल करें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설치"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installeren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zainstaluj"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установить"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установити"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安裝"
+          }
+        }
+      }
+    },
+    "Installation de MacTendly…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing MacTendly…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تثبيت MacTendly…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly wird installiert …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalando MacTendly…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly इंस्टॉल हो रहा है…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menginstal MacTendly…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installazione di MacTendly…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendlyをインストール中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly 설치 중…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly wordt geïnstalleerd…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalowanie MacTendly…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalando o MacTendly…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установка MacTendly…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly yükleniyor…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установлення MacTendly…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang cài đặt MacTendly…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在安装 MacTendly…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在安裝 MacTendly…"
+          }
+        }
+      }
+    },
+    "Attendez la fin de l’opération en cours, puis réessayez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for the current operation to finish, then try again."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتظر حتى تنتهي العملية الحالية، ثم حاول مجددًا."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten Sie, bis der laufende Vorgang abgeschlossen ist, und versuchen Sie es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera a que termine la operación en curso y vuelve a intentarlo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मौजूदा प्रक्रिया पूरी होने दें, फिर दोबारा कोशिश करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunggu hingga operasi saat ini selesai, lalu coba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendi che l’operazione in corso termini, poi riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在の処理が終わってから、もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 작업이 끝난 후 다시 시도해 주세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht tot de huidige bewerking is voltooid en probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczekaj na zakończenie bieżącej operacji i spróbuj ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguarde a conclusão da operação em andamento e tente novamente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дождитесь завершения текущей операции и повторите попытку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam eden işlemin bitmesini bekleyin ve yeniden deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дочекайтеся завершення поточної операції та спробуйте ще раз."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy đợi thao tác hiện tại hoàn tất, rồi thử lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请等待当前操作完成，然后重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請等待目前的操作完成，然後再試一次。"
+          }
+        }
+      }
+    },
+    "La mise à jour n’a pas pu être installée. Votre version actuelle est conservée.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The update couldn’t be installed. Your current version was kept."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر تثبيت التحديث. تم الاحتفاظ بإصدارك الحالي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Update konnte nicht installiert werden. Ihre aktuelle Version bleibt erhalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo instalar la actualización. Se conservó tu versión actual."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपडेट इंस्टॉल नहीं हो सका। आपका मौजूदा संस्करण सुरक्षित है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembaruan tidak dapat diinstal. Versi saat ini tetap disimpan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile installare l’aggiornamento. È stata mantenuta la versione attuale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートをインストールできませんでした。現在のバージョンは保持されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트를 설치할 수 없습니다. 현재 버전은 유지되었습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De update kon niet worden geïnstalleerd. De huidige versie is behouden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zainstalować aktualizacji. Zachowano obecną wersję."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível instalar a atualização. Sua versão atual foi mantida."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось установить обновление. Текущая версия сохранена."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncelleme yüklenemedi. Mevcut sürümünüz korundu."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося встановити оновлення. Поточну версію збережено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể cài đặt bản cập nhật. Phiên bản hiện tại vẫn được giữ lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法安装更新。当前版本已保留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法安裝更新。目前版本已保留。"
+          }
+        }
+      }
+    },
+    "La mise à jour n’a pas pu être ouverte par macOS. Votre version actuelle est conservée.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS couldn’t open the update. Your current version was kept."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذر على macOS فتح التحديث. تم الاحتفاظ بإصدارك الحالي."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS konnte das Update nicht öffnen. Ihre aktuelle Version bleibt erhalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS no pudo abrir la actualización. Se conservó tu versión actual."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS अपडेट नहीं खोल सका। आपका मौजूदा संस्करण सुरक्षित है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS tidak dapat membuka pembaruan. Versi saat ini tetap disimpan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS non ha potuto aprire l’aggiornamento. È stata mantenuta la versione attuale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOSでアップデートを開けませんでした。現在のバージョンは保持されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS가 업데이트를 열 수 없습니다. 현재 버전은 유지되었습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS kon de update niet openen. De huidige versie is behouden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS nie mógł otworzyć aktualizacji. Zachowano obecną wersję."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS não conseguiu abrir a atualização. Sua versão atual foi mantida."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS не удалось открыть обновление. Текущая версия сохранена."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS güncellemeyi açamadı. Mevcut sürümünüz korundu."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS не вдалося відкрити оновлення. Поточну версію збережено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS không thể mở bản cập nhật. Phiên bản hiện tại vẫn được giữ lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 无法打开更新。当前版本已保留。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 無法開啟更新。目前版本已保留。"
+          }
+        }
+      }
+    },
+    "MacTendly n’a pas pu être rouvert. L’ancienne version est conservée ici : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly couldn’t reopen. The previous version is saved here: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذرت إعادة فتح MacTendly. تم حفظ الإصدار السابق هنا: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly konnte nicht erneut geöffnet werden. Die vorige Version ist hier gespeichert: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo volver a abrir MacTendly. La versión anterior se guardó aquí: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly दोबारा नहीं खुल सका। पिछला संस्करण यहाँ सहेजा गया है: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly tidak dapat dibuka kembali. Versi sebelumnya disimpan di sini: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile riaprire MacTendly. La versione precedente è salvata qui: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendlyを開き直せませんでした。以前のバージョンの保存先：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly를 다시 열 수 없습니다. 이전 버전이 저장된 위치: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly kon niet opnieuw worden geopend. De vorige versie is hier opgeslagen: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się ponownie otworzyć MacTendly. Poprzednią wersję zapisano tutaj: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível reabrir o MacTendly. A versão anterior está salva aqui: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось снова открыть MacTendly. Предыдущая версия сохранена здесь: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacTendly yeniden açılamadı. Önceki sürüm burada saklanıyor: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося знову відкрити MacTendly. Попередню версію збережено тут: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể mở lại MacTendly. Phiên bản trước được lưu tại đây: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法重新打开 MacTendly。旧版本保存在此处：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法重新開啟 MacTendly。先前的版本儲存在此處：%@"
+          }
+        }
+      }
+    },
     "Mise à jour de MacTendly": {
       "localizations": {
         "en": {

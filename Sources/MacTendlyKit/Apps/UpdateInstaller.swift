@@ -182,7 +182,7 @@ public struct UpdateInstaller: Sendable {
         return hash.finalize().map { String(format: "%02x", $0) }.joined() == digest
     }
 
-    private static func makeWorkDirectory(in parent: URL) throws -> Finding {
+    static func makeWorkDirectory(in parent: URL) throws -> Finding {
         let url = parent.appendingPathComponent(".mactendly-" + UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
                                                 attributes: [.posixPermissions: 0o700])
@@ -191,7 +191,7 @@ public struct UpdateInstaller: Sendable {
                        regenerable: true, mode: .delete, preselected: false, allowedRoot: parent)
     }
 
-    private static func discard(_ work: Finding) {
+    static func discard(_ work: Finding) {
         _ = FileSafety().execute([work], policy: .userExplicit)
     }
 

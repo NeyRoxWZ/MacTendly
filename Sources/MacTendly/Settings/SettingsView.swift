@@ -147,8 +147,10 @@ private struct AboutSettings: View {
                 Button("Rechercher les mises à jour de MacTendly") {
                     Task { await updates.check() }
                 }
-                .disabled(updates.isChecking || MacTendlyUpdates.version == nil)
-                if updates.isChecking {
+                .disabled(updates.isChecking || updates.isInstalling || MacTendlyUpdates.version == nil)
+                if updates.isInstalling {
+                    ProgressView("Installation de MacTendly…")
+                } else if updates.isChecking {
                     ProgressView("Recherche d’une mise à jour…")
                 } else {
                     switch updates.result {
@@ -156,7 +158,7 @@ private struct AboutSettings: View {
                         Text("MacTendly est à jour.")
                     case .available(let release):
                         Text("MacTendly \(release.version) est disponible.")
-                        Link("Voir la version sur GitHub", destination: release.page)
+                        Button("Installer") { Task { await updates.install(release) } }
                     case .unavailable:
                         Text("Impossible de vérifier les mises à jour. Réessayez plus tard.")
                     case nil:

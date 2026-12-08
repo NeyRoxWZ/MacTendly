@@ -5,6 +5,11 @@ public struct MacTendlyReleaseChecker: Sendable {
     public struct Release: Equatable, Sendable {
         public let version: String
         public let page: URL
+
+        var archiveName: String { "MacTendly-\(version).dmg" }
+        var archive: URL {
+            URL(string: "https://github.com/NeyRoxWZ/MacTendly/releases/download/v\(version)/\(archiveName)")!
+        }
     }
 
     private static let endpoint = URL(string: "https://api.github.com/repos/NeyRoxWZ/MacTendly/releases/latest")!
@@ -32,14 +37,16 @@ public struct MacTendlyReleaseChecker: Sendable {
             throw URLError(.cannotParseResponse)
         }
         guard UpdateChecker.isNewer(version, than: installedVersion) else { return nil }
-        guard latest.assets.contains(where: { $0.name == "MacTendly-\(version).dmg" && $0.state == "uploaded" }),
+        let assets = Set(latest.assets.filter { $0.state == "uploaded" }.map(\.name))
+        let name = "MacTendly-\(version).dmg"
+        guard assets.contains(name), assets.contains(name + ".sha256"),
               let page = URL(string: "https://github.com/NeyRoxWZ/MacTendly/releases/tag/\(latest.tag_name)") else {
             throw URLError(.resourceUnavailable)
         }
         return Release(version: version, page: page)
     }
 
-    private static func isVersion(_ version: String) -> Bool {
+    static func isVersion(_ version: String) -> Bool {
         let components = version.split(separator: ".", omittingEmptySubsequences: false)
         return components.count == 3 && components.allSatisfy { component in
             guard let number = Int(component), number >= 0 else { return false }

@@ -135,7 +135,6 @@ struct RootView: View {
     @ObservedObject var state: AppState
     @ObservedObject private var updates = MacTendlyUpdates.shared
     @AppStorage(Pref.onboarded) private var onboarded = false
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         Group {
@@ -159,8 +158,17 @@ struct RootView: View {
         // Toujours sombre : le texte blanc se lit sur chaque couleur de module.
         .foregroundStyle(.white, .white.opacity(0.84), .white.opacity(0.68))
         .preferredColorScheme(.dark)
+        .disabled(updates.isInstalling)
+        .overlay(alignment: .top) {
+            if updates.isInstalling {
+                ProgressView("Installation de MacTendly…")
+                    .padding(Theme.Spacing.m)
+                    .background(.regularMaterial, in: Capsule())
+                    .padding(.top, Theme.Spacing.l)
+            }
+        }
         .alert("Mise à jour de MacTendly", isPresented: showUpdate, presenting: updates.automaticOffer) { release in
-            Button("Voir la version sur GitHub") { openURL(release.page) }
+            Button("Installer") { Task { await updates.install(release) } }
             Button("Plus tard", role: .cancel) {}
         } message: { release in
             Text("MacTendly \(release.version) est disponible.")

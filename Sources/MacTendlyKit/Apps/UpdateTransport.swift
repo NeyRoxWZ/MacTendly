@@ -2,9 +2,9 @@ import Foundation
 
 /// Les redirections sont contrôlées avant le départ de la requête.
 final class UpdateTransport: NSObject, URLSessionTaskDelegate {
-    private let host: String?
+    private let hosts: Set<String>?
 
-    private init(host: String?) { self.host = host }
+    private init(hosts: Set<String>?) { self.hosts = hosts }
 
     static func httpsURL(_ text: String?) -> URL? {
         guard let text, let url = URL(string: text), accepts(url) else { return nil }
@@ -26,14 +26,19 @@ final class UpdateTransport: NSObject, URLSessionTaskDelegate {
     }
 
     static func session(host: String? = nil) -> URLSession {
+        session(hosts: host.map { [$0.lowercased()] })
+    }
+
+    static func session(hosts: Set<String>?) -> URLSession {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.httpShouldSetCookies = false
         configuration.urlCache = nil
-        return URLSession(configuration: configuration, delegate: UpdateTransport(host: host), delegateQueue: nil)
+        return URLSession(configuration: configuration, delegate: UpdateTransport(hosts: hosts), delegateQueue: nil)
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
-        completionHandler(Self.accepts(request.url, host: host) ? request : nil)
+        let hostAllowed = hosts == nil || request.url?.host.map { hosts?.contains($0.lowercased()) == true } == true
+        completionHandler(Self.accepts(request.url) && hostAllowed ? request : nil)
     }
 }
