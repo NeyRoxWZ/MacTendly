@@ -18,6 +18,7 @@ const modules = {
       ["AI Junk", ["Model download cache", "530 MB · Sample development files"]],
       ["Mail Attachments", ["Archived message attachments", "189 MB · Sample attachments"]],
       ["Trash Bins", ["Sample Trash", "61 MB · 12 items"]],
+      ["Developer Junk", ["Xcode build cache", "No sample files"]],
     ],
   },
   protection: {
@@ -27,11 +28,12 @@ const modules = {
     summary: ["Nothing found", "288 sample files checked"],
     actions: {1: "Clear"},
     groups: [
-      ["Malware", ["ClamAV", "No known threats in 288 sample files"], ["Signatures", "Sample database is up to date"]],
+      ["Malware", ["ClamAV 1.4.7", "Signatures are up to date"]],
       ["Privacy", ["Safari browsing data", "248 sample entries"], ["Chrome cookies", "56 sample entries"]],
       ["App Permissions", ["Notes", "Files and folders"], ["Camera Studio", "Camera and microphone"]],
       ["Startup Items", ["Sample sync helper", "Enabled at login"]],
       ["macOS Security", ["FileVault", "On"], ["Gatekeeper", "On"], ["Firewall", "On"]],
+      ["Password Generator"],
     ],
   },
   performance: {
@@ -45,6 +47,7 @@ const modules = {
       ["Login Items", ["Sample Sync", "Starts at login"], ["Studio Launcher", "Starts at login"]],
       ["Background Items", ["Backup helper", "Runs in the background"]],
       ["Diagnostics", ["CPU activity", "18% · Sample reading"], ["Memory pressure", "Normal · Sample reading"]],
+      ["Crashing Apps", ["Photo Desk", "2 sample crash reports"]],
     ],
   },
   applications: {
@@ -99,12 +102,45 @@ const modules = {
 
 const keys = Object.keys(modules);
 const smartResults = ["cleanup", "protection", "performance", "applications", "myFiles"];
-const sampleTools = ["Screen Cleaning", "Ad Blocker", "Broken Preferences", "Deleted Accounts", "Password Generator", "AI Junk", "App Permissions", "Trash Bins"];
-const storageWidths = [28, 25, 32, 15];
+// Order and English labels from MacTendly’s ToolsView.
+const sampleTools = [
+  ["screenCleaning", "Screen cleaning", "Black screen and paused keyboard for one minute, while you wipe everything.", "Open", "tools"],
+  ["adBlock", "Ad blocker", "Opens the official page of the free extension suited to your browser.", "Open", "tools"],
+  ["aiJunk", "AI junk", "Caches and models left by AI tools.", "Scan", "cleanup"],
+  ["leftovers", "App leftovers", "Files from apps you already removed.", "Scan", "applications"],
+  ["permissions", "Application permissions", "Camera, microphone, files: check who can access what.", "Open", "protection"],
+  ["background", "Background items", "Agents and services started without telling you.", "Scan", "performance"],
+  ["brokenPreferences", "Broken preferences", "Find app preference files with an unreadable format.", "Scan", "tools"],
+  ["crashes", "Crashing apps", "From macOS reports over the last 30 days.", "Scan", "performance"],
+  ["deletedAccounts", "Deleted accounts", "Find the archives kept by macOS and see how much space they use.", "Open", "performance"],
+  ["devJunk", "Developer tools", "Leftovers from Xcode, Homebrew, npm, Docker, etc.", "Scan", "cleanup"],
+  ["downloads", "Downloads", "Sorted by the app they came from.", "Scan", "myFiles"],
+  ["duplicates", "Duplicates", "Identical files, compared byte by byte.", "Scan", "myFiles"],
+  ["large", "Large and old files", "Everything over 50 MB.", "Scan", "myFiles"],
+  ["login", "Login items", "What starts when you log in.", "Scan", "performance"],
+  ["systemProtection", "macOS protections", "FileVault, firewall, Gatekeeper: are they on?", "Open", "protection"],
+  ["mail", "Mail attachments", "Local copies of attachments you already opened.", "Scan", "cleanup"],
+  ["maintenance", "Maintenance tasks", "DNS, Spotlight, permissions, Time Machine snapshots.", "Scan", "performance"],
+  ["malware", "Malware", "Quick antivirus scan, if you turned it on.", "Scan", "protection"],
+  ["passwords", "Password generator", "Strong passwords or passphrases, created on your Mac.", "Open", "protection"],
+  ["privacy", "Privacy", "History, cookies and recent items.", "Scan", "protection"],
+  ["similar", "Similar images", "Nearly identical photos, to compare before sorting.", "Scan", "myFiles"],
+  ["diagnosis", "Slowdown diagnosis", "30 seconds of measurements to find the cause.", "Scan", "performance"],
+  ["storageMap", "Storage Map", "What fills your disk, folder by folder.", "Open", "storageMap"],
+  ["systemJunk", "System junk", "Caches and logs your Mac recreates.", "Scan", "cleanup"],
+  ["trash", "Trash bins", "Trash on this Mac and connected disks.", "Scan", "cleanup"],
+  ["uninstaller", "Uninstaller", "Remove an app with all its files.", "Scan", "applications"],
+  ["updates", "Updates", "New versions of your apps.", "Scan", "applications"],
+];
+const smartCategories = {cleanup: 0, protection: 0, performance: 3, applications: 1, myFiles: 1};
 const state = {
   section: "smartScan", compact: false, detail: null, scan: null, confirm: null, smartDone: false, reviewFromSmart: false,
   results: new Map(), changed: new Set(), selected: new Set(),
-  smartChoices: new Set(["cleanup"]), activityFilter: "All",
+  smartChoices: new Set(["cleanup"]), activityFilter: "All", activityPanel: null,
+  favorites: new Set(), toolQuery: "", provider: 0, largeOnly: false,
+  storageStyle: "Bubbles", storageFolder: null, storageTarget: "Macintosh HD", fileTarget: "Downloads",
+  protectionTarget: "Quick", unwantedApps: false,
+  detailGroup: 0, detailQuery: "", detailSort: "Size",
   history: [{ title: "Smart Scan completed", detail: "Sample activity", kind: "Scans" }],
 };
 
@@ -136,7 +172,7 @@ function renderNavigation() {
   navigation.innerHTML = keys.map((id) => button(
     glyph(id) + '<span class="demo-nav-label">' + modules[id].name + "</span>",
     "section", 'data-id="' + id + '" title="' + modules[id].name + '" aria-label="' + modules[id].name +
-    '"' + (state.section === id ? ' aria-current="true"' : ""), "demo-nav-button"
+    '"' + ((state.reviewFromSmart ? "smartScan" : state.section) === id ? ' aria-current="true"' : ""), "demo-nav-button"
   )).join("");
   const toggle = root.querySelector(".demo-collapse");
   const caption = state.compact ? "Expand sidebar" : "Collapse sidebar";
@@ -148,11 +184,18 @@ function hero(id, scanning = false) {
   const section = modules[id];
   const features = section.features ?? section.groups.map(([title]) => title);
   const featureGlyphs = id === "smartScan" ? ["cleanup", "performance", "protection"] : [];
-  const title = scanning ? "Analyzing…" : section.title ?? section.name;
+  const scanTitles = {cleanup: "Finding junk files…", protection: "Checking for threats…",
+    performance: "Measuring performance…", applications: "Checking apps…", myFiles: "Comparing files…", storageMap: "Reading storage…"};
+  const title = scanning ? scanTitles[id] : section.title ?? section.name;
   return '<div class="demo-stage"><img class="demo-art" alt="" src="' + art(id) + '">' +
     '<div class="demo-intro"><h3>' + title + '</h3><p>' + section.subtitle + "</p><ul>" +
     features.map((title, index) => "<li>" + glyph(featureGlyphs[index] ?? id) + title + "</li>").join("") +
-    "</ul>" + (id === "smartScan" ? '<p class="demo-last">Last scan: Today at 9:42</p>' : "") + "</div></div>";
+    "</ul>" + (!scanning && id === "storageMap" ? targetSelect("Location", "storageTarget", ["Macintosh HD", "Home", "Downloads"]) :
+      !scanning && id === "myFiles" ? targetSelect("Location", "fileTarget", ["Downloads", "Home", "Pictures", "Photos Library"]) :
+      !scanning && id === "protection" ? targetSelect("Scan type", "protectionTarget", ["Quick", "Intermediate", "Full", "Sample folder"]) +
+        '<label class="demo-target-check"><input type="checkbox" data-unwanted' + (state.unwantedApps ? " checked" : "") +
+        '> Look for potentially unwanted apps</label>' : "") +
+    (id === "smartScan" ? '<p class="demo-last">Last scan: Today at 9:42</p>' : "") + "</div></div>";
 }
 
 function setProgress(progress) {
@@ -206,23 +249,34 @@ function updateSmartTiles(progress) {
   });
 }
 
+const resultTitles = {
+  cleanup: "Here’s what we found", protection: "Here’s the state of your protection",
+  performance: "Here’s how your Mac is doing", applications: "Here are your apps", myFiles: "Here’s what we found",
+};
+const resultValues = {
+  cleanup: [["3.48 GB", "System and app caches"], ["530 MB", "Downloaded models"], ["189 MB", "Local attachments"], ["61 MB", "In the Trash"], ["Zero KB", "No sample files"]],
+  protection: [["Nothing found", "288 sample files scanned"], ["2", "Types of browsing traces"], ["2", "Sensitive settings"], ["1", "Starts with macOS"], ["3/3", "Protections active"], ["New", "Password generator"]],
+  performance: [["2", "Maintenance tasks"], ["2", "Login items"], ["1", "Background item"], ["All clear", "30 seconds of sample measurements"], ["1", "App with crash reports"]],
+  applications: [["12", "Sample apps"], ["2 updates", "Available to install"], ["186 MB", "App leftovers"], ["1", "Extension"]],
+  myFiles: [["5.7 GB", "Large files"], ["19.1 MB", "Recoverable from duplicates"], ["3.1 MB", "Similar photos"], ["1.1 GB", "Downloads"]],
+};
+
 function moduleResults(id) {
   const module = modules[id];
   const partial = state.results.get(id) === "partial";
   const groups = partial ? module.groups.slice(0, Math.ceil(module.groups.length / 2)) : module.groups;
-  const banner = id === "storageMap" && !partial ?
-    '<div class="demo-storage-bar" aria-label="Sample storage categories">' + groups.map(([title], index) =>
-      button(title, "detail", 'data-index="' + index + '" style="--segment:' + storageWidths[index] + '%"', "demo-segment")
-    ).join("") + "</div>" : "";
-  const back = state.reviewFromSmart ? button("‹ Smart Scan", "back-smart", "", "demo-plain") :
-    button("↶ Start over", "restart", "", "demo-plain");
+  const back = button("↶ Start over", "restart", "", "demo-plain");
   return '<div class="demo-results">' + resultHeader(module.name, back) +
-    '<h3>' + (partial ? "Scan stopped — partial results" : id === "storageMap" ? "What’s using your storage" : "Here’s what we found") + "</h3>" + banner +
-    '<div class="demo-grid">' + groups.map(([title, ...rows], group) => {
-      const count = rows.filter((_, index) => !state.changed.has(itemKey(id, group, index))).length;
-      return '<article class="demo-tile"><div class="demo-tile-label">' + glyph(id) + title +
-        '</div><div class="demo-tile-detail"><strong>' + count + (count === 1 ? " item" : " items") + "</strong><div><span>" +
-        (count === 0 ? "Reviewed" : "Sample results") + '</span>' + button("Review", "detail", 'data-index="' + group + '" aria-label="Review ' + title + '"') +
+    '<h3>' + (partial ? "Scan stopped — partial results" : resultTitles[id]) + "</h3>" +
+    '<div class="demo-grid demo-module-grid" data-module="' + id + '">' + groups.map(([title, ...rows], group) => {
+      const rowKeys = rows.map((_, index) => itemKey(id, group, index)).filter((key) => !state.changed.has(key));
+      const [value, caption] = resultValues[id][group];
+      const selectable = (id === "cleanup" || id === "myFiles") && rowKeys.length > 0;
+      const selected = rowKeys.every((key) => state.selected.has(key));
+      return '<article class="demo-tile"><div class="demo-tile-label">' +
+        (selectable ? '<label><input type="checkbox" data-group="' + group + '"' + (selected ? " checked" : "") + "> " + title + "</label>" : title) +
+        '</div><div class="demo-tile-detail"><strong>' + (rows.length && !rowKeys.length ? "Reviewed" : value) + "</strong><div><span>" +
+        caption + '</span>' + button("Review", "detail", 'data-index="' + group + '" aria-label="Review ' + title + '"') +
         "</div></div></article>";
     }).join("") + "</div></div>";
 }
@@ -231,69 +285,202 @@ function itemKey(id, group, index) {
   return id + ":" + group + ":" + index;
 }
 
+function managerAction(id) {
+  return id === "applications" ? ["Uninstall", "Update", "Remove", "Disable"][state.detail] :
+    modules[id].actions?.[state.detail] ?? modules[id].action;
+}
+
+function managerRows(id, grouped) {
+  const [, ...rows] = modules[id].groups[state.detail];
+  const action = managerAction(id);
+  const items = grouped ? rows.slice(state.detailGroup, state.detailGroup + 1) : rows;
+  const html = items.map(([label, caption], index) => {
+    const key = itemKey(id, state.detail, grouped ? state.detailGroup : index);
+    if (id === "cleanup" && !label.toLowerCase().includes(state.detailQuery.trim().toLowerCase())) return "";
+    const changed = state.changed.has(key);
+    const mark = action && !changed ? '<input type="checkbox" data-item="' + key + '" aria-label="Select ' +
+      label + '"' + (state.selected.has(key) ? " checked" : "") + ">" : changed ? '<span class="demo-complete">Done</span>' : "";
+    return '<li>' + glyph(id) + '<div><strong>' + label + '</strong><span>' + caption + "</span></div>" + mark + "</li>";
+  }).join("");
+  return html || (items.length ? '<li>No matching files.</li>' : "");
+}
+
 function detailView(id) {
   const module = modules[id];
   const [title, ...rows] = module.groups[state.detail];
-  const action = id === "applications" ? ["Uninstall", "Update", "Remove", "Disable"][state.detail] :
-    module.actions?.[state.detail] ?? module.action;
-  return '<div class="demo-manager">' + resultHeader(module.name + " Manager", button("‹ Back", "back", "", "demo-plain")) +
+  const grouped = id === "cleanup" || id === "myFiles";
+  const action = managerAction(id);
+  const cleanupTools = id === "cleanup" ?
+    '<div class="demo-manager-controls"><input type="search" aria-label="Search files" placeholder="Search files" data-detail-search>' +
+    '<select aria-label="Sort files" data-detail-sort><option>Size</option><option' +
+    (state.detailSort === "Name" ? " selected" : "") + '>Name</option></select></div>' : "";
+  const groupRows = rows.map(([label, caption], index) => ({label, caption, index}));
+  if (state.detailSort === "Name" && id === "cleanup") groupRows.sort((a, b) => a.label.localeCompare(b.label));
+  const groups = grouped ? '<nav aria-label="Result groups" class="demo-manager-groups"><h4>' + title + '</h4>' +
+    groupRows.map(({label, caption, index}) => button('<strong>' + label + '</strong><small>' + caption + '</small>', "result-group", 'data-index="' + index +
+      '"' + (index === state.detailGroup ? ' aria-current="true"' : ""), "demo-manager-tab")).join("") + "</nav>" : "";
+  return '<div class="demo-manager' + (grouped ? " demo-grouped-manager" : "") + '">' +
+    resultHeader(module.name + " Manager", button("‹ Back", "back", "", "demo-plain")) + cleanupTools +
     '<div class="demo-manager-body"><nav aria-label="' + module.name + ' categories" class="demo-manager-nav">' +
     module.groups.map(([label], index) => button(label, "detail", 'data-index="' + index +
       '"' + (index === state.detail ? ' aria-current="true"' : ""), "demo-manager-tab")).join("") +
-    '</nav><div class="demo-detail"><h3>' + title + '</h3><ul class="demo-rows">' +
-    rows.map(([label, caption], index) => {
-      const key = itemKey(id, state.detail, index);
-      const changed = state.changed.has(key);
-      const mark = action && !changed ? '<input type="checkbox" data-item="' + key + '" aria-label="Select ' +
-        label + '"' + (state.selected.has(key) ? " checked" : "") + ">" : changed ? '<span class="demo-complete">Done</span>' : "";
-      return '<li>' + glyph(id) + '<div><strong>' + label + '</strong><span>' + caption + "</span></div>" + mark + "</li>";
-    }).join("") + "</ul>" + (action ? '<div class="demo-detail-actions">' +
-      button(action, "confirm-items",
-        state.selected.size ? "" : "disabled", "demo-button demo-primary") + "</div>" : "") + "</div></div></div>";
+    '</nav>' + groups + '<div class="demo-detail">' +
+    (grouped && rows.length ? '<h4>' + rows[state.detailGroup][0] + '</h4>' : "") +
+    (id === "myFiles" && state.detail === 1 ? '<p class="demo-manager-note">Identical content. Keep at least one copy.</p>' : "") +
+    '<ul class="demo-rows">' + managerRows(id, grouped) + "</ul>" +
+    (id === "protection" && state.detail === 0 ? '<p class="demo-manager-note">No known threats in the 288 sample files scanned.</p>' : "") +
+    (id === "protection" && state.detail === 5 ?
+      '<div class="demo-password"><label>Length <input type="range" min="12" max="32" value="20"></label>' +
+      '<p>Example only. Do not use this as a password.</p><output aria-live="polite"></output>' +
+      button("Generate", "password", "", "demo-button demo-primary") + "</div>" : "") + "</div></div>" +
+    (action ? '<footer class="demo-manager-footer"><span data-selection-count>' + state.selected.size + ' selected</span>' +
+      button(action, "confirm-items", state.selected.size ? "" : "disabled", "demo-button demo-primary") + "</footer>" : "") +
+    "</div>";
+}
+
+function toolCards() {
+  const query = state.toolQuery.trim().toLowerCase();
+  const matches = sampleTools.filter(([, name, description]) => (name + " " + description).toLowerCase().includes(query));
+  const ordered = [...matches.filter(([id]) => state.favorites.has(id)), ...matches.filter(([id]) => !state.favorites.has(id))];
+  return ordered.length ? ordered.map(([id, name, description, label, icon]) => {
+    const favorite = state.favorites.has(id);
+    return '<article class="demo-tool"><div class="demo-tool-top">' + glyph(icon) +
+      button(favorite ? "★" : "☆", "favorite", 'data-id="' + id + '" aria-pressed="' + favorite +
+        '" aria-label="Favorite ' + name + '"', "demo-tool-star") +
+      "</div><h4>" + name + "</h4><p>" + description + '</p><div class="demo-tool-bottom">' +
+      button(label, "tool", 'aria-label="' + label + ' ' + name + '"') + "</div></article>";
+  }).join("") : '<p class="demo-explainer">No matching tools.</p>';
 }
 
 function toolsView() {
-  return '<div class="demo-results">' + resultHeader("My Tools") + '<h3>My Tools</h3>' +
-    '<p class="demo-explainer">Tools are shown for preview. They don’t run in the demo.</p><div class="demo-grid demo-tools">' +
-    sampleTools.map((label) => button(glyph("tools") + "<span>" + label + "</span>", "tool", "", "demo-tool")).join("") +
+  return '<div class="demo-scroll-page"><header class="demo-scroll-header"><div><h3>My Tools</h3>' +
+    '<p>Each tool, directly, without a full scan.</p></div>' +
+    '<input type="search" aria-label="Search tools" placeholder="Search tools" data-tool-search></header>' +
+    '<div class="demo-tools" data-tool-list>' + toolCards() + "</div></div>";
+}
+
+const activityLinks = [["Space Freed", "cleanup", "4.26 GB"], ["Maintenance", "performance", "3 tasks"],
+  ["Protection", "protection", "Nothing found"], ["Cloud", "cloud", "5.7 GB local"]];
+
+function activityView() {
+  const {activityPanel, activityFilter, history} = state;
+  if (activityPanel === "History") {
+    const events = history.filter((event) => activityFilter === "All" || event.kind === activityFilter);
+    return '<section class="demo-manager demo-activity-panel">' +
+      resultHeader(activityPanel, button("‹ Back", "activity-back", "", "demo-plain")) +
+      '<div class="demo-detail"><div class="demo-filters" aria-label="Filter activity">' +
+      ["All", "Scans", "Changes"].map((filter) => button(filter, "filter",
+        'data-id="' + filter + '" aria-pressed="' + (activityFilter === filter) + '"')).join("") +
+      '</div><ul class="demo-rows">' + (events.length ? events.map(({title, detail}) =>
+        '<li>' + glyph("activity") + '<div><strong>' + title + '</strong><span>' + detail + "</span></div></li>"
+      ).join("") : "<li>No activity for this filter.</li>") + "</ul></div></section>";
+  }
+  if (activityPanel === "Recommendations") {
+    return '<section class="demo-manager demo-activity-panel">' +
+      resultHeader(activityPanel, button("‹ Back", "activity-back", "", "demo-plain")) +
+      '<div class="demo-detail"><ul class="demo-rows"><li><div><strong>Review available updates</strong>' +
+      '<span>2 apps have sample updates.</span></div>' + button("Open", "section", 'data-id="applications"', "demo-button demo-primary") +
+      "</li></ul></div></section>";
+  }
+  return '<div class="demo-scroll-page"><header class="demo-scroll-header"><div><h3>My Activity</h3>' +
+    '<p>See how your Mac is doing.</p></div>' + button("History", "activity-panel", 'data-id="History"') +
+    '</header><div class="demo-activity-grid"><div class="demo-activity-stack">' +
+    '<article><h4>Mac Health</h4><strong>Good</strong><p>Based on your latest sample scan.</p></article>' +
+    '<article><h4>Recommendations</h4><p>Review 2 available app updates.</p>' +
+    button("View all", "activity-panel", 'data-id="Recommendations"') +
+    '</article></div><div class="demo-activity-metrics">' + activityLinks.map(([label, id, summary]) =>
+      button(glyph(id) + "<span>" + label + "</span><strong>" + summary + "</strong>", "section", 'data-id="' + id + '"',
+        "demo-activity-metric")).join("") + "</div></div></div>";
+}
+
+function targetSelect(label, key, values) {
+  return '<label class="demo-target">' + label + '<select data-target="' + key + '">' +
+    values.map((value) => "<option" + (state[key] === value ? " selected" : "") + ">" + value + "</option>").join("") +
+    "</select></label>";
+}
+
+function cloudHome(scanning = false) {
+  return '<div class="demo-stage"><img class="demo-art" alt="" src="' + art("cloud") + '">' +
+    '<div class="demo-intro"><h3>' + (scanning ? "Analyzing…" : "Cloud Cleanup") + "</h3><p>" + modules.cloud.subtitle + "</p>" +
+    (scanning ? '<p>' + modules.cloud.groups[state.provider][0] + '</p>' :
+      '<div class="demo-provider-list">' + modules.cloud.groups.map(([name], index) =>
+        button(name + ' <span aria-hidden="true">›</span>', "provider", 'data-index="' + index + '"')).join("") + "</div>") +
     "</div></div>";
 }
 
-function activityView() {
-  const filters = ["All", "Scans", "Changes"];
-  const history = state.history.filter((event) => state.activityFilter === "All" || event.kind === state.activityFilter);
-  return '<div class="demo-results">' + resultHeader("My Activity") + '<h3>My Activity</h3>' +
-    '<div class="demo-filters" aria-label="Filter activity">' + filters.map((filter) => button(filter, "filter",
-      'data-id="' + filter + '" aria-pressed="' + (state.activityFilter === filter) + '"')).join("") +
-    '</div><ul class="demo-rows">' + (history.length ? history.map(({title, detail}) =>
-      '<li>' + glyph("activity") + '<div><strong>' + title + '</strong><span>' + detail + "</span></div></li>"
-    ).join("") : "<li>No activity for this filter.</li>") + "</ul></div>";
+function cloudResults() {
+  const [provider, ...files] = modules.cloud.groups[state.provider];
+  const canFree = state.provider === 0;
+  return '<div class="demo-results">' + resultHeader("Cloud Cleanup", button("‹ Back", "restart", "", "demo-plain")) +
+    '<div class="demo-special-header"><div><h3>' + provider + '</h3><p>Downloaded copies</p></div>' +
+    '<label><input type="checkbox" data-large-only' + (state.largeOnly ? " checked" : "") + '> Large files only</label></div>' +
+    '<ul class="demo-special-list demo-rows">' + files.map(([label, caption], index) => {
+      if (state.largeOnly && (index > 0 || state.provider === 2)) return "";
+      const key = itemKey("cloud", state.provider, index);
+      const changed = state.changed.has(key);
+      return '<li>' + glyph("cloud") + '<div><strong>' + label + '</strong><span>' + caption + '</span></div>' +
+        (changed ? '<span class="demo-complete">Done</span>' : canFree ?
+          '<input type="checkbox" data-item="' + key + '" aria-label="Select ' + label + '"' +
+          (state.selected.has(key) ? " checked" : "") + ">" : "") + "</li>";
+    }).join("") + "</ul></div>";
+}
+
+function storageResults() {
+  const folder = state.storageFolder;
+  const groups = modules.storageMap.groups;
+  const entries = folder === null ? groups.map(([name], index) => [name, ["23.9 GB", "39.0 GB", "52.6 GB", "26.0 GB"][index]]) :
+    groups[folder].slice(1);
+  const title = folder === null ? state.storageTarget : groups[folder][0];
+  return '<div class="demo-results">' + resultHeader("Storage Map", button("‹ Back", folder === null ? "restart" : "storage-up", "", "demo-plain")) +
+    '<div class="demo-special-header"><div><h3>' + title + '</h3><p>Sample storage</p></div><div class="demo-filters">' +
+    ["Bubbles", "Rings"].map((style) => button(style, "storage-style", 'data-id="' + style +
+      '" aria-pressed="' + (state.storageStyle === style) + '"')).join("") + '</div></div><div class="demo-storage">' +
+    '<ul class="demo-storage-list demo-rows">' + entries.map(([name, size], index) => '<li>' + glyph("storageMap") +
+      '<div><strong>' + name + '</strong><span>' + size + '</span></div>' + (folder === null ?
+        button("›", "folder", 'data-index="' + index + '" aria-label="Open ' + name + '"') : "") + "</li>").join("") +
+    '</ul><div class="demo-storage-chart" data-style="' + state.storageStyle + '">' + entries.map(([name, size], index) => {
+      const label = "<span>" + name + "</span><strong>" + size + "</strong>";
+      return folder === null ? button(label, "folder", 'data-index="' + index + '"', "demo-bubble") :
+        '<div class="demo-bubble">' + label + "</div>";
+    }).join("") + "</div></div></div>";
 }
 
 function present(view, direction = 0, cascade = false) {
+  const previousScroll = scene.scrollTop;
+  const wasManager = !!scene.querySelector(".demo-manager");
+  scene.getAnimations({subtree: true}).forEach((animation) => animation.cancel());
+  const template = document.createElement("template");
+  template.innerHTML = view;
+  scene.classList.toggle("demo-has-manager", !!template.content.querySelector(".demo-manager"));
+  const isManager = scene.classList.contains("demo-has-manager");
+  const opening = !wasManager && isManager;
+  const closing = wasManager && !isManager;
   outgoingPage?.remove();
   if (direction && !reducedMotion.matches && scene.firstElementChild) {
-    const pose = getComputedStyle(scene);
     const outgoing = scene.cloneNode(true);
     outgoing.classList.add("demo-outgoing");
     outgoing.removeAttribute("data-demo-main");
     outgoing.inert = true;
     outgoing.setAttribute("aria-hidden", "true");
+    outgoing.style.transformOrigin = "center bottom";
     scene.after(outgoing);
+    outgoing.scrollTop = previousScroll;
     outgoingPage = outgoing;
     outgoing.animate([
-      {transform: pose.transform, opacity: pose.opacity, filter: pose.filter},
-      {transform: "translateY(" + (-24 * direction) + "px)", opacity: 0, filter: "blur(7px)"},
-    ], {duration: 165, easing: "ease-out"}).finished.then(() => outgoing.remove());
+      {transform: "none", opacity: 1},
+      closing ? {transform: "scale(.94)", opacity: 0} :
+        {transform: opening ? "none" : "translateY(" + (-64 * direction) + "px)", opacity: 0, filter: opening ? "none" : "blur(14px)"},
+    ], {duration: closing ? 300 : 225, easing: "ease-in-out"}).finished.then(() => outgoing.remove(), () => outgoing.remove());
   }
-  scene.getAnimations().forEach((animation) => animation.cancel());
-  scene.innerHTML = view;
+  scene.replaceChildren(template.content);
+  scene.scrollTop = direction ? 0 : previousScroll;
   if (reducedMotion.matches) return;
   if (direction) {
     scene.animate([
-      {transform: "translateY(" + (26 * direction) + "px)", opacity: 0, filter: "blur(7px)"},
-      {transform: "translateY(0)", opacity: 1, filter: "blur(0)"},
-    ], {duration: 315, easing: "cubic-bezier(.22,.75,.22,1)"});
+      {transform: opening ? "translateY(60%)" : closing ? "none" : "translateY(" + (80 * direction) + "px)", opacity: 0,
+        filter: opening || closing ? "none" : "blur(16px)"},
+      {transform: "none", opacity: 1, filter: "none"},
+    ], {duration: 450, easing: "cubic-bezier(.42,0,.58,1)"});
   } else if (cascade) {
     scene.querySelectorAll(".demo-tile").forEach((tile, index) => {
       tile.animate([
@@ -306,32 +493,40 @@ function present(view, direction = 0, cascade = false) {
 
 function render({ direction = 0, cascade = false } = {}) {
   const { section, scan } = state;
-  const module = modules[section];
+  const module = modules[state.reviewFromSmart ? "smartScan" : section];
   ["top", "bottom", "accent", "button", "glow"].forEach((name, index) => {
     frame.style.setProperty("--demo-" + name, "#" + module.palette[index]);
   });
-  frame.classList.toggle("demo-compact", state.compact);
+  frame.classList.toggle("demo-compact", state.compact || state.detail !== null);
   renderNavigation();
   let view;
   let control = ["", ""];
   if (section === "tools") view = toolsView();
   else if (section === "activity") view = activityView();
   else if (scan?.id === section) {
-    view = section === "smartScan" ? smartTiles(true) : hero(section, true);
-    control = ["Stop", "stop", true, scan.progress];
+    view = section === "smartScan" ? smartTiles(true) : section === "cloud" ? cloudHome(true) : hero(section, true);
+    control = section === "applications" ? ["…", "", false] :
+      ["Stop", "stop", true, ["cloud", "myFiles"].includes(section) ? null : scan.progress];
   } else if (section === "smartScan" && state.smartDone) {
     view = '<div class="demo-results">' + resultHeader("Smart Scan") +
       '<h3>Done</h3><p class="demo-explainer">Your selected sample changes have been applied.</p></div>';
     control = ["Done", "restart"];
   } else if (state.detail !== null) view = detailView(section);
   else if (state.results.has(section)) {
-    view = section === "smartScan" ? smartTiles() : moduleResults(section);
+    view = section === "smartScan" ? smartTiles() : section === "storageMap" ? storageResults() :
+      section === "cloud" ? cloudResults() : moduleResults(section);
+    if (section === "cloud" && state.provider === 0) control = ["Free up space", "confirm-items", !!state.selected.size];
+    if (section === "cleanup" || section === "myFiles") control = [section === "cleanup" ? "Clean" : "Delete", "confirm-items", !!state.selected.size];
     if (section === "smartScan") control = ["Run", "confirm-smart", !!state.smartChoices.size];
   } else {
-    view = hero(section);
-    control = ["Scan", "scan"];
+    view = section === "cloud" ? cloudHome() : hero(section);
+    if (section !== "cloud") control = ["Scan", "scan"];
   }
   present(view, direction, cascade);
+  const fileSearch = scene.querySelector("[data-detail-search]");
+  if (fileSearch) fileSearch.value = state.detailQuery;
+  const toolSearch = scene.querySelector("[data-tool-search]");
+  if (toolSearch) toolSearch.value = state.toolQuery;
   setAction(...control);
   if (scan?.id === "smartScan" && section === scan.id) updateSmartTiles(scan.progress);
 }
@@ -343,11 +538,20 @@ function finishScan(partial) {
   state.history.unshift({title: modules[scan.id].name + (partial ? " stopped" : " completed"), detail: "Simulated scan · just now", kind: "Scans"});
   state.scan = null;
   notice.textContent = partial ? "Sample scan stopped." : "Sample scan complete.";
-  if (state.section === scan.id) render({cascade: true});
+  if (state.section === scan.id) {
+    if (scan.id === "cleanup") {
+      modules.cleanup.groups[0].slice(1).forEach((_, index) => {
+        const key = itemKey("cleanup", 0, index);
+        if (!state.changed.has(key)) state.selected.add(key);
+      });
+    }
+    render({cascade: true});
+  }
 }
 
 function beginScan() {
   if (state.scan) finishScan(true);
+  state.selected.clear();
   notice.textContent = "Analyzing sample data.";
   const scan = {id: state.section, progress: 0};
   state.scan = scan;
@@ -381,8 +585,8 @@ root.addEventListener("click", (event) => {
   const {action, id, index} = target.dataset;
   switch (action) {
     case "section": {
-      const direction = Math.sign(keys.indexOf(id) - keys.indexOf(state.section));
-      state.section = id; state.detail = null; state.selected.clear(); state.reviewFromSmart = false; render({direction});
+      const direction = Math.sign(keys.indexOf(id) - keys.indexOf(state.reviewFromSmart ? "smartScan" : state.section));
+      state.section = id; state.detail = null; state.activityPanel = null; state.selected.clear(); state.reviewFromSmart = false; render({direction});
       navigation.querySelector('[aria-current="true"]').focus({preventScroll: true});
       break;
     }
@@ -396,32 +600,136 @@ root.addEventListener("click", (event) => {
         state.smartChoices = new Set(["cleanup"]);
       }
       state.detail = null;
-      render();
+      state.selected.clear();
+      state.storageFolder = null;
+      render({direction: -1});
       break;
     case "review":
       state.section = id;
       state.reviewFromSmart = true;
-      state.results.set(id, "complete");
+      state.detail = smartCategories[id];
+      state.detailGroup = 0;
+      state.detailQuery = "";
+      state.selected.clear();
       render({direction: 1});
       break;
-    case "back-smart": state.section = "smartScan"; state.reviewFromSmart = false; render({direction: -1}); break;
-    case "detail": state.detail = Number(index); state.selected.clear(); render({direction: 1}); break;
-    case "back": state.detail = null; state.selected.clear(); render({direction: -1}); break;
-    case "filter": state.activityFilter = id; render(); break;
+    case "detail": {
+      const wasManager = state.detail !== null;
+      state.detail = Number(index);
+      state.detailGroup = 0;
+      state.detailQuery = "";
+      if (!["cleanup", "myFiles"].includes(state.section)) state.selected.clear();
+      render({direction: wasManager ? 0 : 1});
+      if (wasManager) {
+        scene.querySelector('.demo-manager-nav [aria-current="true"]').focus({preventScroll: true});
+        if (!reducedMotion.matches) scene.querySelector(".demo-detail").animate([{opacity: .3}, {opacity: 1}],
+          {duration: 220, easing: "ease-out"});
+      }
+      break;
+    }
+    case "result-group":
+      state.detailGroup = Number(index);
+      render();
+      scene.querySelector('.demo-manager-groups [aria-current="true"]').focus({preventScroll: true});
+      break;
+    case "back":
+      if (state.reviewFromSmart) state.section = "smartScan";
+      state.reviewFromSmart = false;
+      state.detail = null;
+      state.selected.clear();
+      render({direction: -1});
+      break;
+    case "favorite":
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      scene.querySelector("[data-tool-list]").innerHTML = toolCards();
+      scene.querySelector('[data-action="favorite"][data-id="' + id + '"]').focus({preventScroll: true});
+      break;
+    case "password": {
+      const length = Number(scene.querySelector(".demo-password input").value);
+      const example = "Mt!Demo2026#SampleOnly?AaBbCcDdEe";
+      scene.querySelector(".demo-password output").textContent = example.slice(0, length);
+      break;
+    }
+    case "activity-panel": state.activityPanel = id; render({direction: 1}); break;
+    case "activity-back": state.activityPanel = null; render({direction: -1}); break;
+    case "filter":
+      state.activityFilter = id;
+      render();
+      scene.querySelector('[data-action="filter"][aria-pressed="true"]').focus({preventScroll: true});
+      break;
+    case "provider":
+      state.provider = Number(index);
+      state.largeOnly = false;
+      state.selected.clear();
+      beginScan();
+      break;
+    case "folder": state.storageFolder = Number(index); render({direction: 1}); break;
+    case "storage-up": state.storageFolder = null; render({direction: -1}); break;
+    case "storage-style":
+      state.storageStyle = id;
+      render();
+      scene.querySelector('[data-action="storage-style"][aria-pressed="true"]').focus({preventScroll: true});
+      break;
     case "confirm-items": showConfirmation("items"); break;
     case "confirm-smart": showConfirmation("smart"); break;
   }
 });
 
+root.addEventListener("input", (event) => {
+  if (event.target.matches("[data-tool-search]")) {
+    state.toolQuery = event.target.value;
+    scene.querySelector("[data-tool-list]").innerHTML = toolCards();
+  } else if (event.target.matches("[data-detail-search]")) {
+    state.detailQuery = event.target.value;
+    scene.querySelector(".demo-detail .demo-rows").innerHTML = managerRows(state.section, true);
+  }
+});
+
 root.addEventListener("change", (event) => {
   const input = event.target;
+  if (input.matches("[data-detail-sort]")) {
+    state.detailSort = input.value;
+    render();
+    scene.querySelector("[data-detail-sort]").focus({preventScroll: true});
+    return;
+  }
+  if (input.dataset.target) {
+    state[input.dataset.target] = input.value;
+    return;
+  }
+  if (input.matches("[data-unwanted]")) {
+    state.unwantedApps = input.checked;
+    return;
+  }
+  if (input.dataset.group !== undefined) {
+    const id = state.section;
+    const group = Number(input.dataset.group);
+    modules[id].groups[group].slice(1).forEach((_, index) => {
+      const key = itemKey(id, group, index);
+      if (state.changed.has(key)) return;
+      if (input.checked) state.selected.add(key);
+      else state.selected.delete(key);
+    });
+    actionButton.disabled = !state.selected.size;
+    return;
+  }
+  if (input.matches("[data-large-only]")) {
+    state.largeOnly = input.checked;
+    state.selected.clear();
+    render();
+    scene.querySelector("[data-large-only]").focus({preventScroll: true});
+    return;
+  }
   const scope = input.dataset.choice ? state.smartChoices : state.selected;
   const id = input.dataset.choice ?? input.dataset.item;
   if (!id) return;
   if (input.checked) scope.add(id);
   else scope.delete(id);
-  const confirmButton = input.dataset.choice ? actionButton : scene.querySelector("[data-action=confirm-items]");
+  const confirmButton = input.dataset.choice || state.section === "cloud" ? actionButton : scene.querySelector("[data-action=confirm-items]");
   confirmButton.disabled = !scope.size;
+  const count = scene.querySelector("[data-selection-count]");
+  if (count) count.textContent = scope.size + " selected";
 });
 
 dialog.addEventListener("close", () => {
