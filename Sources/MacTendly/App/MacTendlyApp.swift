@@ -62,6 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         BackgroundMonitor.shared.refresh()
         MenuPanel.shared.start()
         Task { await Art.shared.preload() }
+        if !AppState.isSetupPreview { Task { await MacTendlyUpdates.shared.runAutomaticChecks() } }
         // Ouverte avec la session : seulement le menu, sans fenêtre.
         let event = NSAppleEventManager.shared().currentAppleEvent
         let atLogin = event?.eventID == AEEventID(kAEOpenApplication) && event?.paramDescriptor(forKeyword: AEKeyword(keyAEPropData))?.enumCodeValue == OSType(keyAELaunchedAsLogInItem)
@@ -132,7 +133,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
 struct RootView: View {
     @ObservedObject var state: AppState
+    @ObservedObject private var updates = MacTendlyUpdates.shared
     @AppStorage(Pref.onboarded) private var onboarded = false
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         Group {
@@ -156,6 +159,19 @@ struct RootView: View {
         // Toujours sombre : le texte blanc se lit sur chaque couleur de module.
         .foregroundStyle(.white, .white.opacity(0.84), .white.opacity(0.68))
         .preferredColorScheme(.dark)
+        .alert("Mise à jour de MacTendly", isPresented: showUpdate, presenting: updates.automaticOffer) { release in
+            Button("Voir la version sur GitHub") { openURL(release.page) }
+            Button("Plus tard", role: .cancel) {}
+        } message: { release in
+            Text("MacTendly \(release.version) est disponible.")
+        }
+    }
+
+    private var showUpdate: Binding<Bool> {
+        Binding(
+            get: { onboarded && !state.showSetupPreview && updates.automaticOffer != nil },
+            set: { if !$0 { updates.dismissAutomaticOffer() } }
+        )
     }
 }
 

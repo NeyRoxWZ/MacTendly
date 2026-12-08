@@ -133,17 +133,36 @@ private struct ExclusionSettings: View {
 }
 
 private struct AboutSettings: View {
-    private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
-    }
+    @ObservedObject private var updates = MacTendlyUpdates.shared
 
     var body: some View {
         Form {
             Section {
-                LabeledContent("Version", value: version)
+                LabeledContent("Version", value: MacTendlyUpdates.version ?? "dev")
                 LabeledContent("Licence", value: "GPL-3.0")
                 Text("Gratuit, sans compte, sans publicité, sans télémétrie.")
                     .font(Theme.Typo.caption).foregroundStyle(.secondary)
+            }
+            Section("Mise à jour de MacTendly") {
+                Button("Rechercher les mises à jour de MacTendly") {
+                    Task { await updates.check() }
+                }
+                .disabled(updates.isChecking || MacTendlyUpdates.version == nil)
+                if updates.isChecking {
+                    ProgressView("Recherche d’une mise à jour…")
+                } else {
+                    switch updates.result {
+                    case .current:
+                        Text("MacTendly est à jour.")
+                    case .available(let release):
+                        Text("MacTendly \(release.version) est disponible.")
+                        Link("Voir la version sur GitHub", destination: release.page)
+                    case .unavailable:
+                        Text("Impossible de vérifier les mises à jour. Réessayez plus tard.")
+                    case nil:
+                        EmptyView()
+                    }
+                }
             }
             Section("Composants tiers") {
                 Text("Règles de nettoyage de Mole (GPL-3.0). Règles antimalware de BinaryAlert, Airbnb (Apache-2.0). Liste de mots de l'EFF (CC BY). Antivirus ClamAV, Cisco (GPL-2.0), téléchargé seulement si vous l'activez.")
