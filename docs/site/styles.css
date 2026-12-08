@@ -24,17 +24,36 @@ button { font: inherit; }
 
 .site-header {
   position: sticky;
-  top: 0;
+  top: .75rem;
   z-index: 2;
-  background: #09130fe8;
-  backdrop-filter: blur(20px);
+  margin-block: .75rem .4rem;
 }
 .navigation, .navigation-links, .brand { display: flex; align-items: center; }
-.navigation { min-height: 4.25rem; justify-content: space-between; gap: 1rem; }
+.navigation {
+  width: min(45rem, calc(100% - 2rem));
+  min-height: 3.55rem;
+  justify-content: space-between;
+  gap: .55rem;
+  padding: .35rem clamp(.8rem, 2.5vw, 1.25rem);
+  border: 1px solid #d6ffe42b;
+  border-radius: 999px;
+  background: #14271eee;
+  box-shadow: inset 0 1px 0 #e8fff31f, inset 0 -1px 0 #b5ffda0e, 0 .45rem 1.4rem #0005;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navigation {
+    background: linear-gradient(174deg, #c0ffe522, #c0ffe506 48%, #a6f4cc11), #0c1f17b3;
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    backdrop-filter: blur(22px) saturate(155%);
+  }
+}
 .brand { gap: .55rem; font-weight: 680; letter-spacing: -.025em; white-space: nowrap; }
-.navigation-links { gap: clamp(.85rem, 3vw, 2rem); color: var(--muted); font-size: .9rem; }
-.navigation-links a, .footer nav a { padding-block: .6rem; }
-.navigation-links a:hover, .footer nav a:hover { color: var(--text); }
+.navigation-links { gap: clamp(.25rem, 1.2vw, .65rem); color: #c8dcd1; font-size: .9rem; }
+.navigation-links a { padding: .55rem .65rem; border-radius: 999px; transition: background-color 140ms ease, color 140ms ease; }
+.navigation-links a:hover { background: #c0ffe51c; color: var(--text); }
+.navigation-links a:active { background: #c0ffe52b; transition-duration: 0s; }
+.footer nav a { padding-block: .6rem; }
+.footer nav a:hover { color: var(--text); }
 .navigation-links .repository { color: var(--text); }
 .repository span, .text-link span, .install-steps a span { color: var(--mint); }
 
@@ -172,7 +191,8 @@ h2 { font-size: clamp(2.3rem, 5.7vw, 4.65rem); line-height: 1; letter-spacing: -
   .install-card { grid-template-columns: 1fr; }
 }
 @media (max-width: 28rem) {
-  .navigation-links { font-size: .82rem; gap: .75rem; }
+  .navigation-links { font-size: .82rem; gap: .14rem; }
+  .navigation-links a { padding-inline: .5rem; }
   .navigation-links a[href="#install"] { display: none; }
   .facts { grid-template-columns: 1fr; gap: .95rem; }
   .facts p { grid-template-columns: 7rem 1fr; align-items: baseline; padding-inline: 0; }
@@ -184,8 +204,13 @@ h2 { font-size: clamp(2.3rem, 5.7vw, 4.65rem); line-height: 1; letter-spacing: -
   .button:active, .showcase-nav button:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .site-header { background: var(--canvas); backdrop-filter: none; }
+  .navigation {
+    background: #14271e;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 @media (prefers-contrast: more) {
   :root { --line: #ffffff80; --muted: #d9e8e0; }
+  .navigation { border-color: var(--line); }
 }
