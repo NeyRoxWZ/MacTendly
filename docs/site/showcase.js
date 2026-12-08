@@ -140,7 +140,7 @@ const state = {
   favorites: new Set(), toolQuery: "", provider: 0, largeOnly: false,
   storageStyle: "Bubbles", storageFolder: null, storageTarget: "Macintosh HD", fileTarget: "Downloads",
   protectionTarget: "Quick", unwantedApps: false,
-  detailGroup: 0, detailQuery: "", detailSort: "Size",
+  detailGroup: 0, detailQuery: "", detailSort: "Size", status: "",
   history: [{ title: "Smart Scan completed", detail: "Sample activity", kind: "Scans" }],
 };
 
@@ -169,15 +169,15 @@ function button(label, action, attrs = "", css = "demo-button") {
 }
 
 function renderNavigation() {
-  navigation.innerHTML = keys.map((id) => button(
+  insertDemoMarkup(navigation, keys.map((id) => button(
     glyph(id) + '<span class="demo-nav-label">' + modules[id].name + "</span>",
     "section", 'data-id="' + id + '" title="' + modules[id].name + '" aria-label="' + modules[id].name +
     '"' + ((state.reviewFromSmart ? "smartScan" : state.section) === id ? ' aria-current="true"' : ""), "demo-nav-button"
-  )).join("");
+  )).join(""));
   const toggle = root.querySelector(".demo-collapse");
   const caption = state.compact ? "Expand sidebar" : "Collapse sidebar";
-  toggle.setAttribute("aria-label", caption);
-  toggle.title = caption;
+  toggle.setAttribute("aria-label", localizedText(caption));
+  toggle.title = localizedText(caption);
 }
 
 function hero(id, scanning = false) {
@@ -205,7 +205,7 @@ function setProgress(progress) {
 
 function setAction(label, command, enabled = true, progress = null) {
   action.hidden = !label;
-  actionButton.textContent = label;
+  actionButton.textContent = localizedText(label);
   actionButton.dataset.action = command;
   actionButton.disabled = !enabled;
   ring.hidden = progress === null;
@@ -296,7 +296,7 @@ function managerRows(id, grouped) {
   const items = grouped ? rows.slice(state.detailGroup, state.detailGroup + 1) : rows;
   const html = items.map(([label, caption], index) => {
     const key = itemKey(id, state.detail, grouped ? state.detailGroup : index);
-    if (id === "cleanup" && !label.toLowerCase().includes(state.detailQuery.trim().toLowerCase())) return "";
+    if (id === "cleanup" && !localizedText(label).toLowerCase().includes(state.detailQuery.trim().toLowerCase())) return "";
     const changed = state.changed.has(key);
     const mark = action && !changed ? '<input type="checkbox" data-item="' + key + '" aria-label="Select ' +
       label + '"' + (state.selected.has(key) ? " checked" : "") + ">" : changed ? '<span class="demo-complete">Done</span>' : "";
@@ -315,7 +315,7 @@ function detailView(id) {
     '<select aria-label="Sort files" data-detail-sort><option>Size</option><option' +
     (state.detailSort === "Name" ? " selected" : "") + '>Name</option></select></div>' : "";
   const groupRows = rows.map(([label, caption], index) => ({label, caption, index}));
-  if (state.detailSort === "Name" && id === "cleanup") groupRows.sort((a, b) => a.label.localeCompare(b.label));
+  if (state.detailSort === "Name" && id === "cleanup") groupRows.sort((a, b) => localizedText(a.label).localeCompare(localizedText(b.label), siteLanguage.value));
   const groups = grouped ? '<nav aria-label="Result groups" class="demo-manager-groups"><h4>' + title + '</h4>' +
     groupRows.map(({label, caption, index}) => button('<strong>' + label + '</strong><small>' + caption + '</small>', "result-group", 'data-index="' + index +
       '"' + (index === state.detailGroup ? ' aria-current="true"' : ""), "demo-manager-tab")).join("") + "</nav>" : "";
@@ -340,7 +340,7 @@ function detailView(id) {
 
 function toolCards() {
   const query = state.toolQuery.trim().toLowerCase();
-  const matches = sampleTools.filter(([, name, description]) => (name + " " + description).toLowerCase().includes(query));
+  const matches = sampleTools.filter(([, name, description]) => (localizedText(name) + " " + localizedText(description)).toLowerCase().includes(query));
   const ordered = [...matches.filter(([id]) => state.favorites.has(id)), ...matches.filter(([id]) => !state.favorites.has(id))];
   return ordered.length ? ordered.map(([id, name, description, label, icon]) => {
     const favorite = state.favorites.has(id);
@@ -472,6 +472,7 @@ function present(view, direction = 0, cascade = false) {
         {transform: opening ? "none" : "translateY(" + (-64 * direction) + "px)", opacity: 0, filter: opening ? "none" : "blur(14px)"},
     ], {duration: closing ? 300 : 225, easing: "ease-in-out"}).finished.then(() => outgoing.remove(), () => outgoing.remove());
   }
+  if (siteLanguage.value === "fr") localizableContent(template.content).forEach((translate) => translate());
   scene.replaceChildren(template.content);
   scene.scrollTop = direction ? 0 : previousScroll;
   if (reducedMotion.matches) return;
@@ -528,6 +529,7 @@ function render({ direction = 0, cascade = false } = {}) {
   const toolSearch = scene.querySelector("[data-tool-search]");
   if (toolSearch) toolSearch.value = state.toolQuery;
   setAction(...control);
+  notice.textContent = localizedText(state.status);
   if (scan?.id === "smartScan" && section === scan.id) updateSmartTiles(scan.progress);
 }
 
@@ -537,7 +539,8 @@ function finishScan(partial) {
   state.results.set(scan.id, partial ? "partial" : "complete");
   state.history.unshift({title: modules[scan.id].name + (partial ? " stopped" : " completed"), detail: "Simulated scan · just now", kind: "Scans"});
   state.scan = null;
-  notice.textContent = partial ? "Sample scan stopped." : "Sample scan complete.";
+  state.status = partial ? "Sample scan stopped." : "Sample scan complete.";
+  notice.textContent = localizedText(state.status);
   if (state.section === scan.id) {
     if (scan.id === "cleanup") {
       modules.cleanup.groups[0].slice(1).forEach((_, index) => {
@@ -552,7 +555,7 @@ function finishScan(partial) {
 function beginScan() {
   if (state.scan) finishScan(true);
   state.selected.clear();
-  notice.textContent = "Analyzing sample data.";
+  state.status = "Analyzing sample data.";
   const scan = {id: state.section, progress: 0};
   state.scan = scan;
   if (scan.id === "smartScan") state.compact = true;
@@ -573,8 +576,9 @@ function showConfirmation(kind) {
   const count = kind === "smart" ? state.smartChoices.size : state.selected.size;
   if (!count) return;
   state.confirm = {kind, section: state.section, selected: [...state.selected]};
-  dialog.querySelector("[data-confirm-copy]").textContent = "Apply the selection to " + count +
-    (kind === "smart" ? " sample categories." : " sample items.") + " This only changes the demo.";
+  dialog.querySelector("[data-confirm-copy]").textContent = siteLanguage.value === "fr"
+    ? "Appliquer la sélection à " + count + (kind === "smart" ? (count === 1 ? " catégorie" : " catégories") : (count === 1 ? " élément" : " éléments")) + " de la démo ?"
+    : "Apply the selection to " + count + (kind === "smart" ? " sample categories." : " sample items.") + " This only changes the demo.";
   dialog.returnValue = "";
   dialog.showModal();
 }
@@ -642,7 +646,7 @@ root.addEventListener("click", (event) => {
     case "favorite":
       if (state.favorites.has(id)) state.favorites.delete(id);
       else state.favorites.add(id);
-      scene.querySelector("[data-tool-list]").innerHTML = toolCards();
+      insertDemoMarkup(scene.querySelector("[data-tool-list]"), toolCards());
       scene.querySelector('[data-action="favorite"][data-id="' + id + '"]').focus({preventScroll: true});
       break;
     case "password": {
@@ -679,10 +683,10 @@ root.addEventListener("click", (event) => {
 root.addEventListener("input", (event) => {
   if (event.target.matches("[data-tool-search]")) {
     state.toolQuery = event.target.value;
-    scene.querySelector("[data-tool-list]").innerHTML = toolCards();
+    insertDemoMarkup(scene.querySelector("[data-tool-list]"), toolCards());
   } else if (event.target.matches("[data-detail-search]")) {
     state.detailQuery = event.target.value;
-    scene.querySelector(".demo-detail .demo-rows").innerHTML = managerRows(state.section, true);
+    insertDemoMarkup(scene.querySelector(".demo-detail .demo-rows"), managerRows(state.section, true));
   }
 });
 
@@ -729,7 +733,7 @@ root.addEventListener("change", (event) => {
   const confirmButton = input.dataset.choice || state.section === "cloud" ? actionButton : scene.querySelector("[data-action=confirm-items]");
   confirmButton.disabled = !scope.size;
   const count = scene.querySelector("[data-selection-count]");
-  if (count) count.textContent = scope.size + " selected";
+  if (count) count.textContent = localizedText(scope.size + " selected");
 });
 
 dialog.addEventListener("close", () => {
@@ -748,9 +752,10 @@ dialog.addEventListener("close", () => {
     state.selected.clear();
   }
   state.history.unshift({title: modules[update.section].name + " changes applied", detail: "Sample changes · just now", kind: "Changes"});
-  notice.textContent = "Changes applied to the demo.";
+  state.status = "Changes applied to the demo.";
   render();
 });
 
+siteLanguage.onChange(() => render());
 render();
 root.hidden = false;
